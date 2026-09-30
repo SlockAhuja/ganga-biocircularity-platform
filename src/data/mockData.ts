@@ -1,10 +1,10 @@
 export const kpiData = {
-  biomassMonitored: '8,450 kg/day',
-  hyacinthCoverage: '38.6 ha',
-  biogasPotential: '3.2M m³',
-  resourceRecovery: '78.6%',
-  ghgReduction: '421 tCO₂e',
-  economicValue: '₹12.85 L'
+  biomassMonitored: { value: '8,450', unit: 'kg/day', trend: '+12.4%', sparkline: [10, 15, 20, 25, 30, 25, 35], status: 'High' },
+  hyacinthCoverage: { value: '38.6', unit: 'ha', trend: '-5.2%', sparkline: [40, 42, 39, 38.6, 37, 39, 38.6], status: 'Moderate' },
+  biogasPotential: { value: '3.2M', unit: 'm³', trend: '+8.1%', sparkline: [2.8, 2.9, 3.0, 3.1, 3.2, 3.1, 3.2], status: 'Optimal' },
+  resourceRecovery: { value: '78.6', unit: '%', trend: '+2.4%', sparkline: [70, 72, 75, 76, 78, 77, 78.6], status: 'Improving' },
+  ghgReduction: { value: '421', unit: 'tCO₂e', trend: '+15.2%', sparkline: [300, 350, 380, 400, 410, 420, 421], status: 'Excellent' },
+  economicValue: { value: '12.85', unit: 'Lakh ₹', trend: '+9.8%', sparkline: [10, 10.5, 11, 11.8, 12, 12.5, 12.85], status: 'Profitable' }
 };
 
 export const mapZones = [

@@ -1,37 +1,40 @@
-import { kpiData, timeSeriesData, mapZones } from '../data/mockData';
+import { kpiData, mapZones } from '../data/mockData';
 import { 
-  TrendingUp, Leaf, Activity, Wind, Zap, IndianRupee, Satellite,
-  Map as MapIcon, Target
+  Leaf, Activity, Wind, Zap, IndianRupee, Satellite,
+  Map as MapIcon, Target, Search, Ruler, Square, RotateCcw
 } from 'lucide-react';
-import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
-import { MapContainer, TileLayer, Polygon, Popup, LayersControl, ZoomControl } from 'react-leaflet';
+import { MapContainer, TileLayer, Polygon, Popup, LayersControl, ZoomControl, CircleMarker } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useState } from 'react';
 import clsx from 'clsx';
+import AdvancedKPI from '../components/dashboard/AdvancedKPI';
+import TimeSlider from '../components/map/TimeSlider';
+import BeforeAfterMap from '../components/map/BeforeAfterMap';
 
 export default function Dashboard() {
   const [selectedZone, setSelectedZone] = useState<string | null>(null);
+  const [isDrawing, setIsDrawing] = useState(false);
+  const [mockMeasurement, setMockMeasurement] = useState<boolean>(false);
 
   const kpis = [
-    { label: 'Biomass Monitored', value: kpiData.biomassMonitored, icon: Leaf, color: 'text-primary', bg: 'bg-primary/10' },
-    { label: 'Hyacinth Coverage', value: kpiData.hyacinthCoverage, icon: Activity, color: 'text-warning', bg: 'bg-warning/10' },
-    { label: 'Biogas Potential', value: kpiData.biogasPotential, icon: Zap, color: 'text-blue', bg: 'bg-blue/10' },
-    { label: 'Resource Recovery', value: kpiData.resourceRecovery, icon: TrendingUp, color: 'text-secondary', bg: 'bg-secondary/10' },
-    { label: 'GHG Reduction', value: kpiData.ghgReduction, icon: Wind, color: 'text-teal-600', bg: 'bg-teal-100' },
-    { label: 'Economic Value', value: kpiData.economicValue, icon: IndianRupee, color: 'text-emerald-600', bg: 'bg-emerald-100' },
+    { label: 'Biomass Monitored', data: kpiData.biomassMonitored, icon: Leaf, color: 'text-primary', bg: 'bg-primary/10', trendUp: true },
+    { label: 'Hyacinth Coverage', data: kpiData.hyacinthCoverage, icon: Activity, color: 'text-warning', bg: 'bg-warning/10', trendUp: false },
+    { label: 'Biogas Potential', data: kpiData.biogasPotential, icon: Zap, color: 'text-blue', bg: 'bg-blue/10', trendUp: true },
+    { label: 'Resource Recovery', data: kpiData.resourceRecovery, icon: RotateCcw, color: 'text-secondary', bg: 'bg-secondary/10', trendUp: true },
+    { label: 'GHG Reduction', data: kpiData.ghgReduction, icon: Wind, color: 'text-teal-600', bg: 'bg-teal-100', trendUp: true },
+    { label: 'Economic Value', data: kpiData.economicValue, icon: IndianRupee, color: 'text-emerald-600', bg: 'bg-emerald-100', trendUp: true },
   ];
 
   const getPolygonColor = (density: string) => {
     switch (density) {
-      case 'Low': return '#5BAE7A'; // Secondary green
-      case 'Moderate': return '#E5A23C'; // Warning
-      case 'High': return '#F97316'; // Orange
-      case 'Very High': return '#D96B6B'; // Danger
+      case 'Low': return '#5BAE7A';
+      case 'Moderate': return '#E5A23C';
+      case 'High': return '#F97316';
+      case 'Very High': return '#D96B6B';
       default: return '#5BAE7A';
     }
   };
 
-  // Generate an approximate polygon around a center coordinate
   const generatePolygon = (lat: number, lng: number, size: number): [number, number][] => {
     return [
       [lat - size, lng - size],
@@ -43,61 +46,79 @@ export default function Dashboard() {
 
   const activeZone = mapZones.find(z => z.id === selectedZone);
 
+  const toggleDraw = () => {
+    setIsDrawing(!isDrawing);
+    if (!isDrawing) {
+      setTimeout(() => {
+        setMockMeasurement(true);
+        setIsDrawing(false);
+      }, 1500);
+    }
+  };
+
   return (
-    <div className="space-y-6 fade-in">
+    <div className="space-y-6 fade-in pb-10">
       <div>
         <h1 className="text-2xl font-bold text-main-text">Ganga River Resource Intelligence</h1>
-        <p className="text-secondary-text mt-1">Monitor invasive water hyacinth, quantify biomass resources, and explore their potential for circular bioeconomy applications.</p>
+        <p className="text-secondary-text mt-1">Satellite-inspired environmental monitoring and circular bioeconomy intelligence for the Ganga River.</p>
       </div>
 
-      {/* KPIs */}
+      {/* Advanced KPIs */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         {kpis.map((kpi, idx) => (
-          <div key={idx} className="card card-hover flex flex-col items-start gap-3">
-            <div className={clsx('p-2 rounded-lg', kpi.bg)}>
-              <kpi.icon className={clsx('w-5 h-5', kpi.color)} />
-            </div>
-            <div>
-              <p className="text-xs text-secondary-text font-medium">{kpi.label}</p>
-              <h3 className="text-xl font-bold text-main-text mt-1">{kpi.value}</h3>
-            </div>
-          </div>
+          <AdvancedKPI 
+            key={idx}
+            label={kpi.label}
+            value={kpi.data.value}
+            unit={kpi.data.unit}
+            trend={kpi.data.trend}
+            sparkline={kpi.data.sparkline}
+            status={kpi.data.status}
+            icon={kpi.icon}
+            color={kpi.color}
+            bg={kpi.bg}
+            trendUp={kpi.trendUp}
+          />
         ))}
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         {/* Main Map */}
         <div className="xl:col-span-2 space-y-4">
-          <div className="card p-0 overflow-hidden flex flex-col h-[600px] relative border-border">
-            <div className="p-4 border-b border-border bg-gray-50 flex items-center justify-between">
+          <div className="card p-0 overflow-hidden flex flex-col h-[650px] relative border-border shadow-sm">
+            
+            {/* Map Header */}
+            <div className="px-4 py-3 border-b border-border bg-white flex items-center justify-between z-20">
               <div className="flex items-center gap-2">
                 <MapIcon className="w-5 h-5 text-primary" />
-                <h2 className="font-semibold text-main-text">Ganga River Monitoring Map</h2>
+                <h2 className="font-semibold text-main-text">Ganga River Spatial Intelligence</h2>
               </div>
               <div className="flex items-center gap-2">
-                <span className="text-xs bg-light-green text-primary px-2 py-1 rounded font-medium">DEMO DATA</span>
+                <span className="text-xs bg-light-green text-primary px-2.5 py-1 rounded-full font-bold uppercase tracking-wide border border-primary/20">DEMO DATA</span>
               </div>
             </div>
             
+            {/* Map Area */}
             <div className="flex-1 relative bg-blue-50">
               <MapContainer 
                 center={[25.4358, 81.8463]} 
-                zoom={13} 
+                zoom={14} 
                 zoomControl={false}
-                style={{ height: '100%', width: '100%' }}
+                style={{ height: '100%', width: '100%', cursor: isDrawing ? 'crosshair' : 'grab' }}
               >
-                <ZoomControl position="bottomright" />
+                <ZoomControl position="topright" />
+                
                 <LayersControl position="topright">
-                  <LayersControl.BaseLayer checked name="Map">
-                    <TileLayer
-                      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-                      url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-                    />
-                  </LayersControl.BaseLayer>
-                  <LayersControl.BaseLayer name="Satellite (Demo)">
+                  <LayersControl.BaseLayer name="Satellite">
                     <TileLayer
                       attribution='&copy; <a href="https://www.esri.com/">Esri</a>'
                       url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+                    />
+                  </LayersControl.BaseLayer>
+                  <LayersControl.BaseLayer checked name="Terrain">
+                    <TileLayer
+                      attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                      url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
                     />
                   </LayersControl.BaseLayer>
                 </LayersControl>
@@ -112,11 +133,7 @@ export default function Dashboard() {
                       fillOpacity: selectedZone === zone.id ? 0.7 : 0.4,
                       weight: selectedZone === zone.id ? 3 : 1
                     }}
-                    eventHandlers={{
-                      click: () => {
-                        setSelectedZone(zone.id);
-                      }
-                    }}
+                    eventHandlers={{ click: () => setSelectedZone(zone.id) }}
                   >
                     <Popup>
                       <div className="font-sans">
@@ -127,131 +144,175 @@ export default function Dashboard() {
                     </Popup>
                   </Polygon>
                 ))}
+
+                {/* Sampling Locations */}
+                <CircleMarker center={[25.4358, 81.8463]} radius={6} pathOptions={{ color: 'white', fillColor: '#3b82f6', fillOpacity: 1, weight: 2 }}>
+                  <Popup>
+                    <div className="p-1">
+                      <p className="font-bold border-b pb-1 mb-1 text-sm">Monitoring Station PRY-07</p>
+                      <p className="text-xs text-gray-600">Water Quality: <span className="font-medium text-emerald-600">Good</span></p>
+                      <p className="text-xs text-gray-600 mt-1">Hyacinth Coverage: 64.2%</p>
+                      <p className="text-xs text-gray-600 mt-1">Last Obs: 24 May 2026</p>
+                    </div>
+                  </Popup>
+                </CircleMarker>
+                
               </MapContainer>
-              
-              {/* Floating Map Legend */}
-              <div className="absolute bottom-6 left-6 z-[400] glass-panel rounded-lg p-3 shadow-lg text-sm">
-                <p className="font-semibold text-main-text mb-2 text-xs uppercase tracking-wide">Hyacinth Density</p>
-                <div className="space-y-1.5">
-                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded bg-secondary"></div><span>Low</span></div>
-                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded bg-warning"></div><span>Moderate</span></div>
-                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded bg-[#F97316]"></div><span>High</span></div>
-                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded bg-danger"></div><span>Very High</span></div>
+
+              {/* Advanced Controls Toolbar */}
+              <div className="absolute left-4 top-4 z-[400] flex flex-col gap-2">
+                <div className="glass-panel rounded-lg shadow-sm flex flex-col overflow-hidden">
+                  <button className="p-2 hover:bg-black/5 text-main-text transition-colors border-b border-border" title="Locate"><Search className="w-4 h-4" /></button>
+                  <button className="p-2 hover:bg-black/5 text-main-text transition-colors border-b border-border" title="Measure Distance"><Ruler className="w-4 h-4" /></button>
+                  <button 
+                    onClick={toggleDraw}
+                    className={clsx("p-2 transition-colors", isDrawing ? "bg-primary text-white" : "hover:bg-black/5 text-main-text")}
+                    title="Draw Polygon"
+                  ><Square className="w-4 h-4" /></button>
                 </div>
               </div>
+              
+              {/* Floating Map Legend */}
+              <div className="absolute bottom-24 left-4 z-[400] glass-panel rounded-lg p-3 shadow-sm text-sm border border-white/40">
+                <p className="font-semibold text-main-text mb-2 text-[10px] uppercase tracking-wider">Hyacinth Density</p>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-sm bg-secondary shadow-sm"></div><span className="text-xs font-medium">Low</span></div>
+                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-sm bg-warning shadow-sm"></div><span className="text-xs font-medium">Moderate</span></div>
+                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-sm bg-[#F97316] shadow-sm"></div><span className="text-xs font-medium">High</span></div>
+                  <div className="flex items-center gap-2"><div className="w-3 h-3 rounded-sm bg-danger shadow-sm"></div><span className="text-xs font-medium">Very High</span></div>
+                </div>
+              </div>
+
+              {/* Mock Measurement Popup */}
+              {mockMeasurement && (
+                <div className="absolute top-4 right-14 z-[400] w-64 bg-white border border-border shadow-lg rounded-xl p-4 animate-in slide-in-from-right-4 fade-in">
+                  <div className="flex justify-between items-center mb-3">
+                    <h3 className="font-bold text-sm">SELECTED REGION</h3>
+                    <button onClick={() => setMockMeasurement(false)} className="text-gray-400 hover:text-gray-700">&times;</button>
+                  </div>
+                  <div className="space-y-2 text-sm">
+                    <div className="flex justify-between border-b pb-1"><span className="text-gray-500">Area</span><span className="font-medium">18.42 ha</span></div>
+                    <div className="flex justify-between border-b pb-1"><span className="text-gray-500">Perimeter</span><span className="font-medium">2.71 km</span></div>
+                    <div className="flex justify-between border-b pb-1"><span className="text-gray-500">Hyacinth Area</span><span className="font-medium">11.83 ha</span></div>
+                    <div className="flex justify-between pb-1"><span className="text-gray-500">Coverage</span><span className="font-medium text-warning">64.2%</span></div>
+                  </div>
+                </div>
+              )}
+
+              {/* Time Machine */}
+              <TimeSlider />
             </div>
           </div>
         </div>
 
         {/* Side Panels */}
         <div className="space-y-6">
-          {/* Selected Zone Analysis */}
+          
+          {/* Scientific Analysis Panel */}
           <div className="card space-y-4">
-            <h2 className="font-semibold text-main-text flex items-center gap-2">
-              <Target className="w-5 h-5 text-primary" />
-              Zone Analysis
-            </h2>
-            
-            {activeZone ? (
-              <div className="space-y-4">
-                <div className="p-3 bg-light-green/50 border border-border rounded-lg">
-                  <p className="font-medium text-main-text">{activeZone.name}</p>
-                  <p className="text-xs text-secondary-text">Coordinates: {activeZone.coordinates.join(', ')}</p>
-                </div>
-                
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="p-3 bg-gray-50 rounded-lg border border-border">
-                    <p className="text-xs text-secondary-text mb-1">Total Area</p>
-                    <p className="font-semibold text-main-text">{activeZone.area} ha</p>
-                  </div>
-                  <div className="p-3 bg-gray-50 rounded-lg border border-border">
-                    <p className="text-xs text-secondary-text mb-1">Coverage</p>
-                    <p className="font-semibold text-main-text">{activeZone.coverageHa} ha ({activeZone.coveragePercent}%)</p>
-                  </div>
-                  <div className="p-3 bg-gray-50 rounded-lg border border-border">
-                    <p className="text-xs text-secondary-text mb-1">Est. Biomass</p>
-                    <p className="font-semibold text-primary">{activeZone.estimatedBiomass} tonnes</p>
-                  </div>
-                  <div className="p-3 bg-gray-50 rounded-lg border border-border">
-                    <p className="text-xs text-secondary-text mb-1">AI Confidence</p>
-                    <p className="font-semibold text-main-text">{activeZone.confidence}%</p>
-                  </div>
-                </div>
-                
-                <button className="w-full py-2 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-medium transition-colors">
-                  View Detailed Analysis &rarr;
-                </button>
-              </div>
-            ) : (
-              <div className="h-48 flex flex-col items-center justify-center text-center p-4 border border-dashed border-border rounded-lg bg-gray-50/50">
-                <MapIcon className="w-8 h-8 text-secondary-text mb-2 opacity-50" />
-                <p className="text-sm text-secondary-text">Select a monitoring zone on the map to view detailed analysis.</p>
-              </div>
-            )}
-          </div>
-
-          {/* Remote Sensing Panel */}
-          <div className="card space-y-4">
-            <h2 className="font-semibold text-main-text flex items-center gap-2">
-              <Satellite className="w-5 h-5 text-blue" />
+            <h2 className="font-semibold text-main-text flex items-center gap-2 text-sm uppercase tracking-wider">
+              <Satellite className="w-4 h-4 text-blue" />
               Remote Sensing Analysis
             </h2>
-            <div className="space-y-3">
-              <div className="flex justify-between items-center py-2 border-b border-border">
-                <span className="text-sm text-secondary-text">Satellite</span>
-                <span className="text-sm font-medium text-main-text">Sentinel-2</span>
+            
+            <div className="space-y-3 pt-2">
+              <div className="flex justify-between items-center py-1.5 border-b border-gray-100">
+                <span className="text-xs text-secondary-text">Platform</span>
+                <span className="text-xs font-semibold bg-gray-100 px-2 py-0.5 rounded">Sentinel-2</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-border">
-                <span className="text-sm text-secondary-text">Observation</span>
-                <span className="text-sm font-medium text-main-text">Demo Observation</span>
+              <div className="flex justify-between items-center py-1.5 border-b border-gray-100">
+                <span className="text-xs text-secondary-text">Observation</span>
+                <span className="text-xs font-medium text-main-text">24 May 2026</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-border">
-                <span className="text-sm text-secondary-text">Resolution</span>
-                <span className="text-sm font-medium text-main-text">10 m</span>
+              <div className="flex justify-between items-center py-1.5 border-b border-gray-100">
+                <span className="text-xs text-secondary-text">Resolution</span>
+                <span className="text-xs font-medium text-main-text">10 m</span>
               </div>
-              <div className="flex justify-between items-center py-2 border-b border-border">
-                <span className="text-sm text-secondary-text">Cloud Cover</span>
-                <span className="text-sm font-medium text-main-text">4.2%</span>
+              <div className="flex justify-between items-center py-1.5 border-b border-gray-100">
+                <span className="text-xs text-secondary-text">Cloud Cover</span>
+                <span className="text-xs font-medium text-emerald-600">4.2%</span>
               </div>
-              <div className="flex justify-between items-center py-2">
-                <span className="text-sm text-secondary-text">Status</span>
-                <span className="text-xs font-semibold bg-blue/10 text-blue px-2 py-1 rounded">SIMULATED</span>
+              
+              <div className="pt-2 space-y-2">
+                <div className="flex justify-between items-center">
+                  <span className="text-xs font-medium text-gray-700">Water Mask</span>
+                  <span className="text-emerald-500 font-bold text-xs">✓</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-xs font-medium text-gray-700">Vegetation Detection</span>
+                  <span className="text-emerald-500 font-bold text-xs">✓</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-xs font-medium text-gray-700">Hyacinth Detection</span>
+                  <span className="text-emerald-500 font-bold text-xs">✓</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-xs font-medium text-gray-700">Density Classification</span>
+                  <span className="text-emerald-500 font-bold text-xs">✓</span>
+                </div>
+              </div>
+
+              <div className="pt-3 border-t border-gray-100">
+                <div className="flex justify-between text-xs mb-1">
+                  <span className="text-secondary-text">Detection Confidence</span>
+                  <span className="font-bold text-main-text">93.4%</span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-1.5">
+                  <div className="bg-primary h-1.5 rounded-full" style={{ width: '93.4%' }}></div>
+                </div>
               </div>
             </div>
           </div>
+
+          {/* Selected Zone Analysis */}
+          <div className="card space-y-4 bg-gradient-to-b from-white to-light-green/20">
+            <h2 className="font-semibold text-main-text flex items-center gap-2 text-sm uppercase tracking-wider">
+              <Target className="w-4 h-4 text-primary" />
+              Zone Details
+            </h2>
+            
+            {activeZone ? (
+              <div className="space-y-4 animate-in fade-in">
+                <div className="p-3 bg-white border border-primary/20 rounded-lg shadow-sm">
+                  <p className="font-bold text-main-text text-sm">{activeZone.name}</p>
+                  <p className="text-[10px] text-secondary-text font-mono mt-0.5">{activeZone.coordinates.join(', ')}</p>
+                </div>
+                
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="p-2.5 bg-white rounded-lg border border-border shadow-sm">
+                    <p className="text-[10px] text-secondary-text mb-0.5 uppercase">Area</p>
+                    <p className="font-semibold text-main-text text-sm">{activeZone.area} ha</p>
+                  </div>
+                  <div className="p-2.5 bg-white rounded-lg border border-border shadow-sm">
+                    <p className="text-[10px] text-secondary-text mb-0.5 uppercase">Coverage</p>
+                    <p className="font-semibold text-main-text text-sm">{activeZone.coverageHa} ha</p>
+                  </div>
+                  <div className="p-2.5 bg-white rounded-lg border border-border shadow-sm">
+                    <p className="text-[10px] text-secondary-text mb-0.5 uppercase">Est. Biomass</p>
+                    <p className="font-semibold text-primary text-sm">{activeZone.estimatedBiomass} t</p>
+                  </div>
+                  <div className="p-2.5 bg-white rounded-lg border border-border shadow-sm">
+                    <p className="text-[10px] text-secondary-text mb-0.5 uppercase">Confidence</p>
+                    <p className="font-semibold text-main-text text-sm">{activeZone.confidence}%</p>
+                  </div>
+                </div>
+                
+                <button className="w-full py-2 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-medium transition-colors shadow-sm">
+                  Run Detailed Assessment
+                </button>
+              </div>
+            ) : (
+              <div className="h-40 flex flex-col items-center justify-center text-center p-4 border border-dashed border-border rounded-lg bg-white/50">
+                <MapIcon className="w-6 h-6 text-secondary-text mb-2 opacity-40" />
+                <p className="text-xs text-secondary-text">Select a monitoring zone on the map to view precise spatial details.</p>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* Time Series Chart */}
-      <div className="card">
-        <div className="flex items-center justify-between mb-6">
-          <div>
-            <h2 className="font-semibold text-main-text">Hyacinth Distribution Over Time</h2>
-            <p className="text-sm text-secondary-text">Simulated historical data for area and estimated biomass.</p>
-          </div>
-        </div>
-        <div className="h-[300px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <AreaChart data={timeSeriesData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-              <defs>
-                <linearGradient id="colorArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="var(--color-primary)" stopOpacity={0.3}/>
-                  <stop offset="95%" stopColor="var(--color-primary)" stopOpacity={0}/>
-                </linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} />
-              <XAxis dataKey="month" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--color-secondary-text)' }} dy={10} />
-              <YAxis yAxisId="left" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--color-secondary-text)' }} />
-              <YAxis yAxisId="right" orientation="right" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--color-secondary-text)' }} />
-              <Tooltip 
-                contentStyle={{ borderRadius: '8px', border: '1px solid var(--color-border)', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}
-              />
-              <Area yAxisId="left" type="monotone" dataKey="area" name="Coverage Area (ha)" stroke="var(--color-primary)" strokeWidth={2} fillOpacity={1} fill="url(#colorArea)" />
-              <Area yAxisId="right" type="monotone" dataKey="biomass" name="Biomass (tonnes)" stroke="var(--color-warning)" strokeWidth={2} fill="none" />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
+      <BeforeAfterMap />
+
     </div>
   );
 }

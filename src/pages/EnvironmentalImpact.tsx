@@ -1,5 +1,6 @@
 import { environmentalImpact } from '../data/mockData';
 import { Wind, Trash2, Sprout, Droplets, Info } from 'lucide-react';
+import EnvironmentalIntelligence from '../components/analytics/EnvironmentalIntelligence';
 
 export default function EnvironmentalImpact() {
   return (
@@ -43,10 +44,7 @@ export default function EnvironmentalImpact() {
         </div>
       </div>
       
-      <div className="card h-64 flex flex-col items-center justify-center">
-        <p className="text-secondary-text font-medium">Environmental Impact Lifecycle (Simulated)</p>
-        <p className="text-sm text-secondary-text/60 mt-2">Chart placeholder</p>
-      </div>
+      <EnvironmentalIntelligence />
     </div>
   );
 }

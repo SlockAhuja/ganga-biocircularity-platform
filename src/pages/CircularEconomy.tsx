@@ -17,7 +17,7 @@ export default function CircularEconomy() {
             </h3>
           </div>
           
-          <ArrowDown className="w-6 h-6 text-border my-2" />
+          <ArrowDown className="w-6 h-6 text-primary/50 my-2 animate-bounce" />
           
           <div className="flex items-center justify-center p-4 bg-primary/10 border border-primary/20 rounded-xl w-64 text-center">
             <h3 className="font-bold text-primary flex items-center gap-2 justify-center">
@@ -25,19 +25,19 @@ export default function CircularEconomy() {
             </h3>
           </div>
 
-          <ArrowDown className="w-6 h-6 text-border my-2" />
+          <ArrowDown className="w-6 h-6 text-primary/50 my-2 animate-bounce" />
 
           <div className="flex flex-col md:flex-row gap-4 md:gap-8 items-center justify-center w-full my-4">
-            <div className="card w-48 text-center text-sm font-medium">DETECTION</div>
-            <ArrowRight className="w-5 h-5 text-border hidden md:block" />
-            <ArrowDown className="w-5 h-5 text-border md:hidden" />
-            <div className="card w-48 text-center text-sm font-medium">HARVESTING</div>
-            <ArrowRight className="w-5 h-5 text-border hidden md:block" />
-            <ArrowDown className="w-5 h-5 text-border md:hidden" />
-            <div className="card w-48 text-center text-sm font-medium">DEWATERING</div>
+            <div className="card w-48 text-center text-sm font-medium border-primary/20 hover:border-primary/50 transition-colors">DETECTION</div>
+            <ArrowRight className="w-5 h-5 text-primary/50 hidden md:block animate-pulse" />
+            <ArrowDown className="w-5 h-5 text-primary/50 md:hidden animate-bounce" />
+            <div className="card w-48 text-center text-sm font-medium border-primary/20 hover:border-primary/50 transition-colors">HARVESTING</div>
+            <ArrowRight className="w-5 h-5 text-primary/50 hidden md:block animate-pulse" />
+            <ArrowDown className="w-5 h-5 text-primary/50 md:hidden animate-bounce" />
+            <div className="card w-48 text-center text-sm font-medium border-primary/20 hover:border-primary/50 transition-colors">DEWATERING</div>
           </div>
 
-          <ArrowDown className="w-6 h-6 text-border my-2" />
+          <ArrowDown className="w-6 h-6 text-primary/50 my-2 animate-bounce" />
           
           <div className="flex items-center justify-center p-6 bg-card border-2 border-primary border-dashed rounded-xl w-full max-w-md text-center shadow-lg">
             <div className="flex flex-col items-center">
@@ -64,19 +64,19 @@ export default function CircularEconomy() {
             <div className="flex flex-col items-center w-full md:w-1/2 pt-8 md:pt-4 relative border-t md:border-t-0 border-border md:border-r border-l-0 md:-mr-px">
               <div className="absolute -top-1 md:-top-1.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-border"></div>
               
-              <div className="card text-center mb-4 border-dashed font-medium text-secondary-text w-64">
+              <div className="card text-center mb-4 border-dashed font-medium text-secondary-text w-64 hover:border-gray-400 transition-colors">
                 DIGESTATE
               </div>
               
-              <ArrowDown className="w-5 h-5 text-border mb-4" />
+              <ArrowDown className="w-5 h-5 text-primary/50 mb-4 animate-bounce" />
               
-              <div className="card text-center mb-4 w-64 bg-emerald-50 border-emerald-200">
+              <div className="card text-center mb-4 w-64 bg-emerald-50 border-emerald-200 hover:border-emerald-400 transition-colors">
                 <div className="flex items-center justify-center gap-2 font-semibold text-emerald-700">
                   <Recycle className="w-4 h-4" /> VERMICOMPOSTING
                 </div>
               </div>
 
-              <ArrowDown className="w-5 h-5 text-border mb-4" />
+              <ArrowDown className="w-5 h-5 text-primary/50 mb-4 animate-bounce" />
 
               <div className="flex items-center gap-3 p-4 bg-primary/10 border border-primary/30 rounded-xl mb-4 w-64">
                 <Sprout className="w-6 h-6 text-primary" />
