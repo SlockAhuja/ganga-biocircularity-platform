@@ -1,30 +1,33 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Dashboard from './pages/Dashboard';
 import RiverMonitoring from './pages/RiverMonitoring';
 import Biomass from './pages/Biomass';
 import Bioenergy from './pages/Bioenergy';
-import CircularEconomy from './pages/CircularEconomy';
+import Circularity from './pages/Circularity';
 import EnvironmentalImpact from './pages/EnvironmentalImpact';
 import Economics from './pages/Economics';
 import Reports from './pages/Reports';
+import Settings from './pages/Settings';
 
 function App() {
   return (
-    <BrowserRouter basename="/ganga-biocircularity-platform">
+    <Router basename="/ganga-biocircularity-platform">
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route index element={<Dashboard />} />
-          <Route path="river-monitoring" element={<RiverMonitoring />} />
+          <Route path="monitoring" element={<RiverMonitoring />} />
           <Route path="biomass" element={<Biomass />} />
           <Route path="bioenergy" element={<Bioenergy />} />
-          <Route path="circular-economy" element={<CircularEconomy />} />
-          <Route path="environmental-impact" element={<EnvironmentalImpact />} />
+          <Route path="circularity" element={<Circularity />} />
+          <Route path="environment" element={<EnvironmentalImpact />} />
           <Route path="economics" element={<Economics />} />
           <Route path="reports" element={<Reports />} />
+          <Route path="settings" element={<Settings />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </Router>
   );
 }
 

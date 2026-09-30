@@ -1,139 +1,90 @@
-import { useState } from 'react';
-import { FileText, Download, Filter, MapPin, Calendar, CheckCircle2 } from 'lucide-react';
+import React from 'react';
+import { FileText, Download, Filter } from 'lucide-react';
 
-export default function Reports() {
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [success, setSuccess] = useState(false);
-
-  const handleGenerate = () => {
-    setIsGenerating(true);
-    setSuccess(false);
-    setTimeout(() => {
-      setIsGenerating(false);
-      setSuccess(true);
-    }, 1500);
-  };
-
+export const Reports: React.FC = () => {
   return (
-    <div className="space-y-6 fade-in">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-main-text">Reports & Export</h1>
-        <p className="text-secondary-text mt-1">Generate comprehensive analysis reports for selected monitoring zones.</p>
+        <h2 className="text-2xl font-bold text-[#17211B]">Generated Reports</h2>
+        <p className="text-[#68756D] mt-1">Export data, analysis, and environmental impact assessments.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 card space-y-6">
-          <div className="flex items-center gap-2 border-b border-border pb-4">
-            <Filter className="w-5 h-5 text-primary" />
-            <h2 className="font-semibold text-main-text">Report Configuration (Demo)</h2>
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-[#DFE8E2]">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Location</label>
+            <select className="w-full border border-gray-300 rounded-lg p-2 text-sm bg-gray-50 focus:ring-[#2E7D5B] focus:border-[#2E7D5B]">
+              <option>Prayagraj Region</option>
+              <option>Varanasi Region</option>
+              <option>Kanpur Region</option>
+            </select>
           </div>
-
-          <div className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-1.5">
-                <label className="text-sm font-medium text-main-text flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-secondary-text" /> Location
-                </label>
-                <select className="w-full border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white">
-                  <option>Prayagraj - All Zones</option>
-                  <option>Zone 01</option>
-                  <option>Zone 07</option>
-                  <option>Zone 12</option>
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <label className="text-sm font-medium text-main-text flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-secondary-text" /> Date Range
-                </label>
-                <select className="w-full border border-border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary bg-white">
-                  <option>Last 30 Days</option>
-                  <option>Last 3 Months</option>
-                  <option>Year to Date</option>
-                  <option>Custom Range</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="text-sm font-medium text-main-text flex items-center gap-2">
-                <FileText className="w-4 h-4 text-secondary-text" /> Analysis Type
-              </label>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
-                <label className="flex items-center gap-2 p-3 border border-border rounded-lg hover:bg-gray-50 cursor-pointer">
-                  <input type="checkbox" className="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary" defaultChecked />
-                  <span className="text-sm text-main-text">Biomass Assessment</span>
-                </label>
-                <label className="flex items-center gap-2 p-3 border border-border rounded-lg hover:bg-gray-50 cursor-pointer">
-                  <input type="checkbox" className="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary" defaultChecked />
-                  <span className="text-sm text-main-text">Bioenergy Potential</span>
-                </label>
-                <label className="flex items-center gap-2 p-3 border border-border rounded-lg hover:bg-gray-50 cursor-pointer">
-                  <input type="checkbox" className="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary" defaultChecked />
-                  <span className="text-sm text-main-text">Environmental Impact</span>
-                </label>
-                <label className="flex items-center gap-2 p-3 border border-border rounded-lg hover:bg-gray-50 cursor-pointer">
-                  <input type="checkbox" className="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary" defaultChecked />
-                  <span className="text-sm text-main-text">Economic Value</span>
-                </label>
-              </div>
-            </div>
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Date Range</label>
+            <select className="w-full border border-gray-300 rounded-lg p-2 text-sm bg-gray-50 focus:ring-[#2E7D5B] focus:border-[#2E7D5B]">
+              <option>Last 30 Days</option>
+              <option>Last 3 Months</option>
+              <option>Year to Date</option>
+              <option>Custom Range</option>
+            </select>
           </div>
-
-          <div className="pt-4 border-t border-border flex justify-end">
-            <button 
-              onClick={handleGenerate}
-              disabled={isGenerating}
-              className="px-4 py-2 bg-primary hover:bg-primary/90 text-white rounded-lg text-sm font-medium transition-colors flex items-center gap-2 disabled:opacity-70"
-            >
-              {isGenerating ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin"></div>
-                  Generating...
-                </>
-              ) : (
-                <>
-                  <FileText className="w-4 h-4" />
-                  Generate Report
-                </>
-              )}
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Data Category</label>
+            <select className="w-full border border-gray-300 rounded-lg p-2 text-sm bg-gray-50 focus:ring-[#2E7D5B] focus:border-[#2E7D5B]">
+              <option>Comprehensive</option>
+              <option>Biomass Only</option>
+              <option>Bioenergy</option>
+              <option>Economics</option>
+            </select>
+          </div>
+          <div className="flex items-end">
+            <button className="w-full bg-[#2E7D5B] text-white p-2 rounded-lg font-medium text-sm hover:bg-[#236348] transition-colors flex items-center justify-center">
+              <Filter size={16} className="mr-2" />
+              Generate Report
             </button>
           </div>
-          
-          {success && (
-            <div className="p-4 bg-light-green border border-secondary/30 rounded-lg flex items-center justify-between animate-in fade-in slide-in-from-bottom-2">
-              <div className="flex items-center gap-3">
-                <CheckCircle2 className="w-5 h-5 text-secondary" />
-                <div>
-                  <p className="font-medium text-secondary-text">Report generated successfully</p>
-                  <p className="text-xs text-secondary-text/80">Demo_Report_Prayagraj_Sep2026.pdf</p>
-                </div>
-              </div>
-              <button className="px-3 py-1.5 bg-white border border-border hover:bg-gray-50 text-main-text rounded-md text-sm font-medium transition-colors flex items-center gap-2 shadow-sm">
-                <Download className="w-4 h-4" />
-                Export PDF
-              </button>
-            </div>
-          )}
         </div>
 
-        <div className="card space-y-4">
-          <h2 className="font-semibold text-main-text">Recent Reports</h2>
-          <div className="space-y-3">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="p-3 border border-border rounded-lg hover:bg-gray-50 cursor-pointer transition-colors group">
-                <div className="flex items-start justify-between">
-                  <div>
-                    <p className="text-sm font-medium text-main-text group-hover:text-primary transition-colors">Monthly Assessment Q3</p>
-                    <p className="text-xs text-secondary-text mt-0.5">Aug 01, 2026</p>
-                  </div>
-                  <Download className="w-4 h-4 text-secondary-text group-hover:text-primary transition-colors" />
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="border border-gray-200 rounded-lg overflow-hidden">
+          <table className="min-w-full divide-y divide-gray-200">
+            <thead className="bg-gray-50">
+              <tr>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Report Name</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
+                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+              </tr>
+            </thead>
+            <tbody className="bg-white divide-y divide-gray-200">
+              {[
+                { name: 'Monthly Biomass Assessment - Prayagraj', date: '24 May 2026', type: 'PDF' },
+                { name: 'Economic Feasibility Q1 2026', date: '15 Apr 2026', type: 'PDF' },
+                { name: 'Raw GIS Export - Sector 4', date: '10 May 2026', type: 'CSV' },
+                { name: 'Water Quality Impact Analysis', date: '01 May 2026', type: 'PDF' },
+              ].map((report, idx) => (
+                <tr key={idx} className="hover:bg-gray-50">
+                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 flex items-center">
+                    <FileText size={16} className="text-[#2E7D5B] mr-2" />
+                    {report.name}
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{report.date}</td>
+                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <span className="px-2 py-1 bg-gray-100 text-gray-600 rounded text-xs font-bold">{report.type}</span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <button className="text-[#4B8DB8] hover:text-[#2E7D5B] flex items-center justify-end w-full">
+                      <Download size={16} className="mr-1" />
+                      Download
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default Reports;

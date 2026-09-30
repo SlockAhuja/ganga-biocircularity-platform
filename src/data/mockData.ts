@@ -1,107 +1,108 @@
-export const kpiData = {
-  biomassMonitored: { value: '8,450', unit: 'kg/day', trend: '+12.4%', sparkline: [10, 15, 20, 25, 30, 25, 35], status: 'High' },
-  hyacinthCoverage: { value: '38.6', unit: 'ha', trend: '-5.2%', sparkline: [40, 42, 39, 38.6, 37, 39, 38.6], status: 'Moderate' },
-  biogasPotential: { value: '3.2M', unit: 'm³', trend: '+8.1%', sparkline: [2.8, 2.9, 3.0, 3.1, 3.2, 3.1, 3.2], status: 'Optimal' },
-  resourceRecovery: { value: '78.6', unit: '%', trend: '+2.4%', sparkline: [70, 72, 75, 76, 78, 77, 78.6], status: 'Improving' },
-  ghgReduction: { value: '421', unit: 'tCO₂e', trend: '+15.2%', sparkline: [300, 350, 380, 400, 410, 420, 421], status: 'Excellent' },
-  economicValue: { value: '12.85', unit: 'Lakh ₹', trend: '+9.8%', sparkline: [10, 10.5, 11, 11.8, 12, 12.5, 12.85], status: 'Profitable' }
-};
-
-export const mapZones = [
+export const kpiData = [
   {
-    id: 'zone-01',
-    name: 'Monitoring Zone 01',
-    coordinates: [25.4358, 81.8463], // Near Prayagraj
-    area: 12.5,
-    coverageHa: 4.2,
-    coveragePercent: 33.6,
-    estimatedBiomass: 45.1,
-    confidence: 88.5,
-    density: 'Low' // Low, Moderate, High, Very High
+    title: 'Biomass Removed',
+    value: '125.4',
+    unit: 'tonnes',
+    trend: '+12%',
+    description: 'Cumulative',
+    iconName: 'Leaf'
   },
   {
-    id: 'zone-07',
-    name: 'Monitoring Zone 07',
-    coordinates: [25.4300, 81.8500],
-    area: 18.42,
-    coverageHa: 11.83,
-    coveragePercent: 64.2,
-    estimatedBiomass: 126.3,
-    confidence: 93.4,
-    density: 'High'
+    title: 'Biogas Potential',
+    value: '312',
+    unit: 'mL CH₄/g VS',
+    trend: 'High',
+    description: 'BMP',
+    iconName: 'Flame'
   },
   {
-    id: 'zone-12',
-    name: 'Monitoring Zone 12',
-    coordinates: [25.4250, 81.8600],
-    area: 25.1,
-    coverageHa: 20.5,
-    coveragePercent: 81.6,
-    estimatedBiomass: 218.4,
-    confidence: 95.1,
-    density: 'Very High'
+    title: 'Methane Yield',
+    value: '61.2',
+    unit: '%',
+    trend: '+2.1%',
+    description: 'Average CH₄',
+    iconName: 'Cloud'
   },
   {
-    id: 'zone-15',
-    name: 'Monitoring Zone 15',
-    coordinates: [25.4400, 81.8400],
-    area: 15.0,
-    coverageHa: 7.5,
-    coveragePercent: 50.0,
-    estimatedBiomass: 80.0,
-    confidence: 90.0,
-    density: 'Moderate'
+    title: 'Vermicompost',
+    value: '18.7',
+    unit: 'tonnes',
+    trend: '+8%',
+    description: 'Production',
+    iconName: 'Recycle'
+  },
+  {
+    title: 'Nutrient Recovery',
+    value: '215.6',
+    unit: 'kg',
+    trend: '+15%',
+    description: 'N+P+K',
+    iconName: 'Sprout'
+  },
+  {
+    title: 'GHG Reduction',
+    value: '186.3',
+    unit: 'tonnes',
+    trend: '-22%',
+    description: 'CO₂ eq.',
+    iconName: 'Wind'
+  },
+  {
+    title: 'Economic Value',
+    value: '12.85',
+    unit: 'Lakh ₹',
+    trend: '+18%',
+    description: 'Total',
+    iconName: 'IndianRupee'
+  },
+  {
+    title: 'Circularity Index',
+    value: '78.6',
+    unit: '%',
+    trend: '+4.2%',
+    description: 'Resource Recovery',
+    iconName: 'RefreshCw'
   }
 ];
 
-export const timeSeriesData = [
-  { month: 'Apr', area: 12.4, biomass: 130, coverage: 25 },
-  { month: 'May', area: 18.2, biomass: 195, coverage: 35 },
-  { month: 'Jun', area: 26.5, biomass: 280, coverage: 48 },
-  { month: 'Jul', area: 38.6, biomass: 410, coverage: 65 },
-  { month: 'Aug', area: 42.1, biomass: 450, coverage: 72 },
-  { month: 'Sep', area: 35.4, biomass: 375, coverage: 58 },
+export const waterQualityData = [
+  { parameter: 'pH', value: 7.6, unit: '—', status: 'Good' },
+  { parameter: 'DO', value: 5.1, unit: 'mg/L', status: 'Moderate' },
+  { parameter: 'BOD', value: 3.8, unit: 'mg/L', status: 'Good' },
+  { parameter: 'COD', value: 18.6, unit: 'mg/L', status: 'Moderate' },
+  { parameter: 'TSS', value: 32.4, unit: 'mg/L', status: 'Poor' },
 ];
 
-export const riverQualityData = {
-  pH: '7.6',
-  DO: '5.1 mg/L',
-  BOD: '3.8 mg/L',
-  COD: '18.6 mg/L',
-  TSS: '32.4 mg/L'
-};
+export const contaminantData = [
+  { parameter: 'Cr', concentration: 1.25, factor: 0.73, status: 'Low' },
+  { parameter: 'Pb', concentration: 2.18, factor: 0.65, status: 'Low' },
+  { parameter: 'Cd', concentration: 0.35, factor: 0.62, status: 'Low' },
+  { parameter: 'Ni', concentration: 1.82, factor: 0.70, status: 'Low' },
+  { parameter: 'Hg', concentration: 0.08, factor: 0.55, status: 'Low' },
+  { parameter: 'As', concentration: 0.42, factor: 0.60, status: 'Low' },
+  { parameter: 'Zn', concentration: 12.6, factor: 0.58, status: 'Acceptable' },
+  { parameter: 'Cu', concentration: 5.14, factor: 0.61, status: 'Acceptable' },
+];
 
-export const biomassAssessment = {
-  freshBiomass: '8,450 kg/day',
-  moisture: '92.1%',
-  totalSolids: '7.9%',
-  volatileSolids: '72.3%',
-  cnRatio: '24.6'
-};
+export const trendData = [
+  { name: 'Jun', bod: 4.2, do: 4.8 },
+  { name: 'Jul', bod: 4.5, do: 4.5 },
+  { name: 'Aug', bod: 4.0, do: 4.9 },
+  { name: 'Sep', bod: 3.8, do: 5.1 },
+  { name: 'Oct', bod: 3.5, do: 5.4 },
+];
 
-export const bioenergyPotential = {
-  biogasPotential: '312 m³ CH₄/g VS',
-  methaneYield: '61.2%',
-  energyPotential: '1,620 kWh/tonne',
-  bioCngPotential: '118 Nm³/tonne'
-};
+export const economicsData = [
+  { name: 'Collection & Transport', cost: 3.25, type: 'Expense' },
+  { name: 'Processing Cost', cost: 4.10, type: 'Expense' },
+  { name: 'Energy Revenue (Biogas)', cost: 3.80, type: 'Revenue' },
+  { name: 'Fertilizer Revenue', cost: 4.20, type: 'Revenue' },
+  { name: 'Other Product Revenue', cost: 1.50, type: 'Revenue' },
+];
 
-export const economicsData = {
-  costs: {
-    collection: 3.25,
-    processing: 4.10,
-  },
-  revenue: {
-    energy: 3.80,
-    fertilizer: 4.20,
-    other: 1.50
-  },
-  netBenefit: 5.35 // Lakhs
-};
-
-export const environmentalImpact = {
-  ghgReduction: '421 tCO₂e',
-  wasteDiversion: '125.4 tonnes',
-  nutrientRecovery: '215.6 kg',
-  waterQuality: 'Improving'
-};
+export const bioenergyData = [
+  { name: 'BMP', value: 312 },
+  { name: 'Biogas Yield', value: 580 },
+  { name: 'Energy Potential', value: 1620 },
+  { name: 'Bio-CNG', value: 118 },
+];

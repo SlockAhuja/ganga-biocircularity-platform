@@ -1,118 +1,85 @@
+import React from 'react';
 import { economicsData } from '../data/mockData';
-import { IndianRupee, TrendingUp, TrendingDown, Info } from 'lucide-react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip } from 'recharts';
+import { IndianRupee, TrendingUp, TrendingDown } from 'lucide-react';
 
-export default function Economics() {
-  const costData = [
-    { name: 'Collection & Transport', value: economicsData.costs.collection },
-    { name: 'Processing Cost', value: economicsData.costs.processing },
-  ];
+const COLORS = ['#D96B6B', '#E4A044', '#2E7D5B', '#59A978', '#4B8DB8'];
 
-  const revenueData = [
-    { name: 'Energy Revenue', value: economicsData.revenue.energy },
-    { name: 'Fertilizer Revenue', value: economicsData.revenue.fertilizer },
-    { name: 'Other Product Revenue', value: economicsData.revenue.other },
-  ];
-
-  const COLORS_COST = ['#D96B6B', '#F97316'];
-  const COLORS_REVENUE = ['#4B8DB8', '#2E7D5B', '#5BAE7A'];
-
+export const Economics: React.FC = () => {
   return (
-    <div className="space-y-6 fade-in">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-main-text">Circular Economy Value</h1>
-        <p className="text-secondary-text mt-1">Economic feasibility and value generation from recovered resources.</p>
+        <h2 className="text-2xl font-bold text-[#17211B]">Economic Performance</h2>
+        <p className="text-[#68756D] mt-1">Cost-benefit analysis of the circular bioeconomy process.</p>
       </div>
 
-      <div className="bg-light-blue border border-blue/20 rounded-lg p-4 flex items-start gap-3 mb-6">
-        <Info className="w-5 h-5 text-blue shrink-0 mt-0.5" />
-        <div>
-          <h3 className="text-sm font-semibold text-blue">Demo Calculation</h3>
-          <p className="text-sm text-blue/80 mt-1">All economic values (in Lakhs ₹) are simulated estimates. Accurate techno-economic analysis (TEA) requires real-world deployment data.</p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-        <div className="card bg-danger/5 border-danger/20 flex items-center justify-between">
-          <div>
-            <p className="text-sm text-secondary-text font-medium flex items-center gap-1">
-              <TrendingDown className="w-4 h-4 text-danger" /> Total Costs
-            </p>
-            <p className="text-2xl font-bold text-main-text mt-1">₹{(economicsData.costs.collection + economicsData.costs.processing).toFixed(2)} L</p>
-          </div>
-          <IndianRupee className="w-10 h-10 text-danger opacity-20" />
-        </div>
-
-        <div className="card bg-primary/5 border-primary/20 flex items-center justify-between">
-          <div>
-            <p className="text-sm text-secondary-text font-medium flex items-center gap-1">
-              <TrendingUp className="w-4 h-4 text-primary" /> Total Revenue
-            </p>
-            <p className="text-2xl font-bold text-main-text mt-1">₹{(economicsData.revenue.energy + economicsData.revenue.fertilizer + economicsData.revenue.other).toFixed(2)} L</p>
-          </div>
-          <IndianRupee className="w-10 h-10 text-primary opacity-20" />
-        </div>
-
-        <div className="card bg-emerald-50 border-emerald-200 flex items-center justify-between shadow-sm">
-          <div>
-            <p className="text-sm text-emerald-800 font-bold flex items-center gap-1">
-              Net Benefit
-            </p>
-            <p className="text-3xl font-black text-emerald-600 mt-1">₹{economicsData.netBenefit.toFixed(2)} L</p>
-          </div>
-          <div className="p-3 bg-emerald-100 rounded-full">
-            <IndianRupee className="w-6 h-6 text-emerald-600" />
-          </div>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="card h-80">
-          <h3 className="font-semibold text-main-text mb-4 text-center">Cost Breakdown (₹ Lakhs)</h3>
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Pie
-                data={costData}
-                cx="50%"
-                cy="45%"
-                innerRadius={60}
-                outerRadius={90}
-                paddingAngle={5}
-                dataKey="value"
-              >
-                {costData.map((_, index) => (
-                  <Cell key={`cell-${index}`} fill={COLORS_COST[index % COLORS_COST.length]} />
-                ))}
-              </Pie>
-              <Tooltip formatter={(value) => `₹${value} L`} />
-              <Legend verticalAlign="bottom" height={36} />
-            </PieChart>
-          </ResponsiveContainer>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-[#DFE8E2]">
+           <h3 className="text-lg font-bold text-[#17211B] mb-6">Financial Overview (Annualized)</h3>
+           <div className="flex flex-col md:flex-row">
+             <div className="w-full md:w-1/2 h-[300px]">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={economicsData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={60}
+                      outerRadius={100}
+                      paddingAngle={2}
+                      dataKey="cost"
+                    >
+                      {economicsData.map((_entry, index) => (
+                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                      ))}
+                    </Pie>
+                    <Tooltip formatter={(value) => `₹${value} Lakh`} />
+                  </PieChart>
+                </ResponsiveContainer>
+             </div>
+             <div className="w-full md:w-1/2 md:pl-8 flex flex-col justify-center space-y-4">
+                <div className="space-y-2">
+                  <h4 className="text-sm font-bold text-gray-500 uppercase border-b pb-1">Costs</h4>
+                  <div className="flex justify-between text-sm">
+                    <span className="flex items-center"><TrendingDown size={14} className="text-red-500 mr-2"/> Collection & Transport</span>
+                    <span className="font-bold">₹ 3.25 Lakh</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="flex items-center"><TrendingDown size={14} className="text-red-500 mr-2"/> Processing Cost</span>
+                    <span className="font-bold">₹ 4.10 Lakh</span>
+                  </div>
+                </div>
+                
+                <div className="space-y-2 mt-4">
+                  <h4 className="text-sm font-bold text-gray-500 uppercase border-b pb-1">Revenues</h4>
+                  <div className="flex justify-between text-sm">
+                    <span className="flex items-center"><TrendingUp size={14} className="text-green-500 mr-2"/> Energy (Biogas)</span>
+                    <span className="font-bold text-green-700">₹ 3.80 Lakh</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="flex items-center"><TrendingUp size={14} className="text-green-500 mr-2"/> Fertilizer</span>
+                    <span className="font-bold text-green-700">₹ 4.20 Lakh</span>
+                  </div>
+                  <div className="flex justify-between text-sm">
+                    <span className="flex items-center"><TrendingUp size={14} className="text-green-500 mr-2"/> Other Products</span>
+                    <span className="font-bold text-green-700">₹ 1.50 Lakh</span>
+                  </div>
+                </div>
+             </div>
+           </div>
         </div>
 
-        <div className="card h-80">
-          <h3 className="font-semibold text-main-text mb-4 text-center">Revenue Breakdown (₹ Lakhs)</h3>
-          <ResponsiveContainer width="100%" height="100%">
-            <PieChart>
-              <Pie
-                data={revenueData}
-                cx="50%"
-                cy="45%"
-                innerRadius={60}
-                outerRadius={90}
-                paddingAngle={5}
-                dataKey="value"
-              >
-                {revenueData.map((_, index) => (
-                  <Cell key={`cell-${index}`} fill={COLORS_REVENUE[index % COLORS_REVENUE.length]} />
-                ))}
-              </Pie>
-              <Tooltip formatter={(value) => `₹${value} L`} />
-              <Legend verticalAlign="bottom" height={36} />
-            </PieChart>
-          </ResponsiveContainer>
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-[#DFE8E2] flex flex-col items-center justify-center text-center">
+           <div className="bg-green-50 text-[#2E7D5B] p-4 rounded-full mb-4">
+             <IndianRupee size={40} />
+           </div>
+           <h3 className="text-gray-500 font-medium text-lg mb-1">Net Benefit</h3>
+           <p className="text-4xl font-bold text-[#17211B] mb-2">₹ 5.35 <span className="text-xl text-gray-500">Lakh</span></p>
+           <span className="bg-green-100 text-green-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider mt-4">Demo Estimate</span>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default Economics;

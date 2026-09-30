@@ -1,81 +1,76 @@
-import { bioenergyPotential } from '../data/mockData';
-import { Zap, Battery, Flame, Car, AlertTriangle } from 'lucide-react';
+import React from 'react';
+import { bioenergyData } from '../data/mockData';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { Flame, Zap, Wind } from 'lucide-react';
 
-export default function Bioenergy() {
-  const chartData = [
-    { name: 'Zone 01', potential: 1200 },
-    { name: 'Zone 07', potential: 3400 },
-    { name: 'Zone 12', potential: 5800 },
-    { name: 'Zone 15', potential: 2100 },
-  ];
-
+export const Bioenergy: React.FC = () => {
   return (
-    <div className="space-y-6 fade-in">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-main-text">Bioenergy Potential</h1>
-        <p className="text-secondary-text mt-1">Estimated energy generation from anaerobic digestion of harvested biomass.</p>
+        <h2 className="text-2xl font-bold text-[#17211B]">Bioenergy Performance</h2>
+        <p className="text-[#68756D] mt-1">Anaerobic digestion metrics and bio-CNG conversion potential.</p>
       </div>
 
-      <div className="bg-warning/10 border border-warning/30 rounded-lg p-4 flex items-start gap-3">
-        <AlertTriangle className="w-5 h-5 text-warning shrink-0 mt-0.5" />
-        <div>
-          <h3 className="text-sm font-semibold text-warning">Simulation Mode</h3>
-          <p className="text-sm text-warning/80 mt-1">Bioenergy yields are theoretical estimates based on biochemical methane potential (BMP) standard values. Not verified with field digesters.</p>
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="card">
-          <div className="flex items-center gap-2 mb-2">
-            <Flame className="w-5 h-5 text-danger" />
-            <p className="text-sm text-secondary-text font-medium">Biogas Potential</p>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-1 space-y-4">
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-[#DFE8E2] flex items-center space-x-4">
+            <div className="p-3 bg-red-50 text-red-600 rounded-lg">
+              <Flame size={28} />
+            </div>
+            <div>
+              <p className="text-sm text-gray-500 font-medium">Biochemical Methane Potential (BMP)</p>
+              <p className="text-2xl font-bold text-gray-900">312 <span className="text-sm font-normal text-gray-500">mL CH₄/g VS</span></p>
+            </div>
           </div>
-          <p className="text-xl font-bold text-main-text">{bioenergyPotential.biogasPotential}</p>
-        </div>
-        
-        <div className="card">
-          <div className="flex items-center gap-2 mb-2">
-            <Zap className="w-5 h-5 text-blue" />
-            <p className="text-sm text-secondary-text font-medium">Methane Yield</p>
+          
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-[#DFE8E2] flex items-center space-x-4">
+            <div className="p-3 bg-blue-50 text-blue-600 rounded-lg">
+              <Wind size={28} />
+            </div>
+            <div>
+              <p className="text-sm text-gray-500 font-medium">Methane Content</p>
+              <p className="text-2xl font-bold text-gray-900">61.2 <span className="text-sm font-normal text-gray-500">%</span></p>
+            </div>
           </div>
-          <p className="text-xl font-bold text-main-text">{bioenergyPotential.methaneYield}</p>
+
+          <div className="bg-white p-5 rounded-xl shadow-sm border border-[#DFE8E2] flex items-center space-x-4">
+            <div className="p-3 bg-yellow-50 text-yellow-600 rounded-lg">
+              <Zap size={28} />
+            </div>
+            <div>
+              <p className="text-sm text-gray-500 font-medium">Energy Potential</p>
+              <p className="text-2xl font-bold text-gray-900">1,620 <span className="text-sm font-normal text-gray-500">kWh/tonne</span></p>
+            </div>
+          </div>
         </div>
 
-        <div className="card">
-          <div className="flex items-center gap-2 mb-2">
-            <Battery className="w-5 h-5 text-primary" />
-            <p className="text-sm text-secondary-text font-medium">Energy Potential</p>
+        <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-[#DFE8E2]">
+          <h3 className="text-lg font-bold text-[#17211B] mb-6">Energy Yield Metrics</h3>
+          <div className="h-[300px] w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                data={bioenergyData}
+                layout="vertical"
+                margin={{ top: 5, right: 30, left: 40, bottom: 5 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#E5E7EB" />
+                <XAxis type="number" stroke="#6B7280" />
+                <YAxis dataKey="name" type="category" stroke="#374151" fontWeight={500} width={100} />
+                <Tooltip 
+                  cursor={{fill: '#F3F4F6'}}
+                  contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                />
+                <Bar dataKey="value" fill="#4B8DB8" radius={[0, 4, 4, 0]} barSize={32} />
+              </BarChart>
+            </ResponsiveContainer>
           </div>
-          <p className="text-xl font-bold text-main-text">{bioenergyPotential.energyPotential}</p>
-        </div>
-
-        <div className="card">
-          <div className="flex items-center gap-2 mb-2">
-            <Car className="w-5 h-5 text-emerald-600" />
-            <p className="text-sm text-secondary-text font-medium">Bio-CNG Potential</p>
+          <div className="mt-4 flex justify-end">
+            <span className="inline-block bg-orange-50 text-orange-600 text-xs font-bold px-2 py-1 rounded border border-orange-200 uppercase tracking-wider">Demo Chart</span>
           </div>
-          <p className="text-xl font-bold text-main-text">{bioenergyPotential.bioCngPotential}</p>
-        </div>
-      </div>
-
-      <div className="card">
-        <h2 className="font-semibold text-main-text mb-6">Estimated Energy Potential by Zone (kWh/day)</h2>
-        <div className="h-[300px] w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" stroke="var(--color-border)" vertical={false} />
-              <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--color-secondary-text)' }} dy={10} />
-              <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: 'var(--color-secondary-text)' }} />
-              <Tooltip 
-                contentStyle={{ borderRadius: '8px', border: '1px solid var(--color-border)', boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1)' }}
-                cursor={{ fill: 'var(--color-light-green)', opacity: 0.4 }}
-              />
-              <Bar dataKey="potential" fill="var(--color-primary)" radius={[4, 4, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
         </div>
       </div>
     </div>
   );
-}
+};
+
+export default Bioenergy;

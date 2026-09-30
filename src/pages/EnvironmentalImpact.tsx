@@ -1,50 +1,112 @@
-import { environmentalImpact } from '../data/mockData';
-import { Wind, Trash2, Sprout, Droplets, Info } from 'lucide-react';
-import EnvironmentalIntelligence from '../components/analytics/EnvironmentalIntelligence';
+import React from 'react';
+import { contaminantData } from '../data/mockData';
+import { ShieldAlert, Globe, TreePine, Droplets } from 'lucide-react';
 
-export default function EnvironmentalImpact() {
+export const EnvironmentalImpact: React.FC = () => {
   return (
-    <div className="space-y-6 fade-in">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-main-text">Environmental Impact</h1>
-        <p className="text-secondary-text mt-1">Quantifiable ecological benefits of the biocircularity intervention.</p>
+        <h2 className="text-2xl font-bold text-[#17211B]">Environmental Impact</h2>
+        <p className="text-[#68756D] mt-1">Contaminant monitoring and overall ecosystem benefits.</p>
       </div>
 
-      <div className="bg-light-blue border border-blue/20 rounded-lg p-4 flex items-start gap-3">
-        <Info className="w-5 h-5 text-blue shrink-0 mt-0.5" />
-        <div>
-          <h3 className="text-sm font-semibold text-blue">Demo Calculations</h3>
-          <p className="text-sm text-blue/80 mt-1">Impact metrics are simulated based on standard LCA (Life Cycle Assessment) conversion factors.</p>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-[#DFE8E2]">
+          <h3 className="text-lg font-bold text-[#17211B] flex items-center mb-4">
+            <ShieldAlert className="mr-2 text-red-500" size={20} />
+            Contaminant Monitoring (Heavy Metals)
+          </h3>
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-gray-200">
+              <thead className="bg-gray-50">
+                <tr>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Parameter</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Concentration (mg/kg TS)</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Uptake Factor</th>
+                  <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Safety Status</th>
+                </tr>
+              </thead>
+              <tbody className="bg-white divide-y divide-gray-200">
+                {contaminantData.map((item, idx) => (
+                  <tr key={idx} className="hover:bg-gray-50">
+                    <td className="px-4 py-2 whitespace-nowrap font-medium text-gray-900">{item.parameter}</td>
+                    <td className="px-4 py-2 whitespace-nowrap text-gray-500">{item.concentration.toFixed(2)}</td>
+                    <td className="px-4 py-2 whitespace-nowrap text-gray-500">{item.factor.toFixed(2)}</td>
+                    <td className="px-4 py-2 whitespace-nowrap">
+                      <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full ${
+                        item.status === 'Low' ? 'bg-green-100 text-green-800' :
+                        item.status === 'Acceptable' ? 'bg-yellow-100 text-yellow-800' :
+                        'bg-red-100 text-red-800'
+                      }`}>
+                        {item.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-4 p-4 bg-green-50 rounded-lg border border-green-100 flex justify-between items-center">
+            <span className="font-bold text-gray-700">Overall Assessment:</span>
+            <span className="text-green-700 font-bold uppercase tracking-wider">Demo Assessment</span>
+          </div>
+        </div>
+
+        <div className="bg-white p-6 rounded-xl shadow-sm border border-[#DFE8E2]">
+          <h3 className="text-lg font-bold text-[#17211B] flex items-center mb-6">
+            <Globe className="mr-2 text-blue-500" size={20} />
+            Environmental Benefits
+          </h3>
+          <div className="space-y-5">
+            <div>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="font-medium text-gray-700">GHG Reduction (CO₂ eq.)</span>
+                <span className="font-bold text-[#2E7D5B]">186.3 Tonnes</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-3">
+                <div className="bg-[#2E7D5B] h-3 rounded-full" style={{ width: '85%' }}></div>
+              </div>
+            </div>
+            <div>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="font-medium text-gray-700">Waste Diversion</span>
+                <span className="font-bold text-[#2E7D5B]">125.4 Tonnes</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-3">
+                <div className="bg-[#59A978] h-3 rounded-full" style={{ width: '70%' }}></div>
+              </div>
+            </div>
+            <div>
+              <div className="flex justify-between text-sm mb-1">
+                <span className="font-medium text-gray-700">Nutrient Recovery (NPK)</span>
+                <span className="font-bold text-[#2E7D5B]">215.6 kg</span>
+              </div>
+              <div className="w-full bg-gray-200 rounded-full h-3">
+                <div className="bg-[#4B8DB8] h-3 rounded-full" style={{ width: '60%' }}></div>
+              </div>
+            </div>
+            
+            <div className="grid grid-cols-2 gap-4 mt-8 pt-6 border-t border-gray-100">
+               <div className="text-center">
+                 <div className="bg-blue-50 text-blue-500 mx-auto w-12 h-12 rounded-full flex items-center justify-center mb-2">
+                   <Droplets size={24} />
+                 </div>
+                 <p className="text-xs text-gray-500 uppercase font-medium">Water Body</p>
+                 <p className="font-bold text-gray-900">Significant Impr.</p>
+               </div>
+               <div className="text-center">
+                 <div className="bg-green-50 text-green-500 mx-auto w-12 h-12 rounded-full flex items-center justify-center mb-2">
+                   <TreePine size={24} />
+                 </div>
+                 <p className="text-xs text-gray-500 uppercase font-medium">Biodiversity</p>
+                 <p className="font-bold text-gray-900">High Recovery</p>
+               </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="card card-hover bg-gradient-to-br from-white to-teal-50 border-teal-100">
-          <Wind className="w-8 h-8 text-teal-600 mb-4" />
-          <p className="text-sm text-secondary-text font-medium">GHG Reduction</p>
-          <p className="text-3xl font-bold text-main-text mt-1">{environmentalImpact.ghgReduction}</p>
-        </div>
-        
-        <div className="card card-hover bg-gradient-to-br from-white to-orange-50 border-orange-100">
-          <Trash2 className="w-8 h-8 text-orange-500 mb-4" />
-          <p className="text-sm text-secondary-text font-medium">Waste Diversion</p>
-          <p className="text-3xl font-bold text-main-text mt-1">{environmentalImpact.wasteDiversion}</p>
-        </div>
-
-        <div className="card card-hover bg-gradient-to-br from-white to-emerald-50 border-emerald-100">
-          <Sprout className="w-8 h-8 text-emerald-600 mb-4" />
-          <p className="text-sm text-secondary-text font-medium">Nutrient Recovery</p>
-          <p className="text-3xl font-bold text-main-text mt-1">{environmentalImpact.nutrientRecovery}</p>
-        </div>
-
-        <div className="card card-hover bg-gradient-to-br from-white to-blue-50 border-blue-100">
-          <Droplets className="w-8 h-8 text-blue mb-4" />
-          <p className="text-sm text-secondary-text font-medium">Water Quality</p>
-          <p className="text-3xl font-bold text-main-text mt-1">{environmentalImpact.waterQuality}</p>
-        </div>
-      </div>
-      
-      <EnvironmentalIntelligence />
     </div>
   );
-}
+};
+
+export default EnvironmentalImpact;

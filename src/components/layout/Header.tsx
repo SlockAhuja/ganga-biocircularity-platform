@@ -1,52 +1,60 @@
-import { MapPin, Clock, Menu } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import React from 'react';
+import { Menu, MapPin, Calendar, Clock } from 'lucide-react';
 
-export default function Header() {
-  const [time, setTime] = useState<string>('');
-
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      setTime(now.toLocaleString('en-US', { 
-        month: 'short', 
-        day: 'numeric', 
-        hour: '2-digit', 
-        minute: '2-digit' 
-      }));
-    };
-    updateTime();
-    const timer = setInterval(updateTime, 60000);
-    return () => clearInterval(timer);
-  }, []);
-
+export const Header: React.FC<{ toggleSidebar: () => void }> = ({ toggleSidebar }) => {
   return (
-    <header className="h-16 bg-card border-b border-border flex items-center justify-between px-4 lg:px-8 sticky top-0 z-20">
-      <div className="flex items-center gap-4">
-        <button className="md:hidden p-2 text-secondary-text hover:bg-gray-100 rounded-lg">
-          <Menu className="w-5 h-5" />
-        </button>
-        <div className="hidden sm:block">
-          <h2 className="text-lg font-semibold text-main-text leading-none">Intelligence Platform</h2>
-          <p className="text-xs text-secondary-text mt-1">Satellite-Based Monitoring & Resource Recovery</p>
+    <header className="bg-white border-b border-[#DFE8E2] sticky top-0 z-30 shadow-sm">
+      <div className="flex items-center justify-between h-16 px-4 sm:px-6">
+        <div className="flex items-center">
+          <button 
+            onClick={toggleSidebar}
+            className="lg:hidden p-2 mr-3 text-gray-500 hover:bg-gray-100 rounded-md"
+          >
+            <Menu size={20} />
+          </button>
+          
+          <div className="flex items-center space-x-3 border-l-4 border-[#2E7D5B] pl-3">
+            <div>
+              <h1 className="text-xl font-extrabold text-[#2E7D5B] tracking-tight leading-none uppercase">
+                Ganga Biocircularity
+              </h1>
+              <p className="text-xs text-[#59A978] font-medium mt-0.5">
+                Intelligence Platform
+              </p>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div className="flex items-center gap-4 lg:gap-6">
-        <div className="hidden sm:flex items-center gap-2 text-sm text-secondary-text bg-gray-50 px-3 py-1.5 rounded-full border border-border">
-          <MapPin className="w-4 h-4 text-primary" />
-          <span>Prayagraj, Uttar Pradesh</span>
-        </div>
-        
-        <div className="hidden lg:flex items-center gap-2 text-sm text-secondary-text">
-          <Clock className="w-4 h-4" />
-          <span>{time}</span>
-        </div>
+        <div className="flex items-center space-x-6">
+          <div className="hidden md:flex items-center space-x-1.5 text-sm font-medium text-gray-700 bg-gray-50 px-3 py-1.5 rounded-full border border-gray-200">
+            <MapPin size={16} className="text-[#2E7D5B]" />
+            <span>Prayagraj, UP</span>
+          </div>
+          
+          <div className="hidden sm:flex flex-col items-end">
+            <div className="flex items-center space-x-1.5 text-sm font-medium text-gray-800">
+              <Calendar size={14} className="text-gray-500" />
+              <span>24 May 2026</span>
+            </div>
+            <div className="flex items-center space-x-1.5 text-xs text-gray-500 mt-0.5">
+              <Clock size={12} />
+              <span>10:30 AM</span>
+            </div>
+          </div>
 
-        <div className="flex items-center gap-2 bg-light-blue text-blue px-3 py-1.5 rounded-full border border-blue/20">
-          <div className="w-2 h-2 rounded-full bg-blue animate-pulse"></div>
-          <span className="text-xs font-semibold uppercase tracking-wider">Demo Mode</span>
+          <div className="flex items-center space-x-2">
+            <span className="flex h-2.5 w-2.5 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500"></span>
+            </span>
+            <span className="text-xs font-bold text-orange-600 tracking-wide uppercase bg-orange-50 px-2 py-1 rounded-md border border-orange-200">
+              Demo Mode
+            </span>
+          </div>
         </div>
       </div>
     </header>
   );
-}
+};
+
+export default Header;
