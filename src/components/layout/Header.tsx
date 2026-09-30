@@ -1,5 +1,5 @@
 import React from 'react';
-import { Menu, MapPin, Calendar, Clock, Download, Bell, User } from 'lucide-react';
+import { Menu, MapPin, Calendar, Clock, Download, Bell } from 'lucide-react';
 
 export const Header: React.FC<{ toggleSidebar: () => void }> = ({ toggleSidebar }) => {
   return (
