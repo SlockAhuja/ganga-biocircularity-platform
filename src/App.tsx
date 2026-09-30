@@ -3,6 +3,7 @@ import Layout from './components/layout/Layout';
 import Dashboard from './pages/Dashboard';
 import RiverMonitoring from './pages/RiverMonitoring';
 import Biomass from './pages/Biomass';
+import Harvesting from './pages/Harvesting';
 import Bioenergy from './pages/Bioenergy';
 import Circularity from './pages/Circularity';
 import EnvironmentalImpact from './pages/EnvironmentalImpact';
@@ -18,6 +19,7 @@ function App() {
           <Route index element={<Dashboard />} />
           <Route path="monitoring" element={<RiverMonitoring />} />
           <Route path="biomass" element={<Biomass />} />
+          <Route path="harvesting" element={<Harvesting />} />
           <Route path="bioenergy" element={<Bioenergy />} />
           <Route path="circularity" element={<Circularity />} />
           <Route path="environment" element={<EnvironmentalImpact />} />

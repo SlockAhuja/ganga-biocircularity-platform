@@ -1,109 +1,126 @@
-import React from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
-import { Sprout, TestTube, Package } from 'lucide-react';
+import React, { useState } from 'react';
+import { 
+  Tractor, 
+  Droplets, 
+  TestTube, 
+  Flame, 
+  Recycle, 
+  Sprout, 
+  ArrowRight,
+  Package
+} from 'lucide-react';
 
-const fertilizerData = [
-  { name: 'Nitrogen (N)', value: 13.2, color: '#2E7D5B' },
-  { name: 'Phosphorus (P)', value: 7.8, color: '#E4A044' },
-  { name: 'Potassium (K)', value: 2.1, color: '#D96B6B' },
-  { name: 'Organic Carbon', value: 13.2, color: '#4B8DB8' },
+const steps = [
+  { 
+    id: 'collect', 
+    icon: Tractor, 
+    title: 'COLLECT', 
+    desc: 'Harvesting',
+    color: 'bg-green-100 text-green-700 border-green-200',
+    details: 'Mechanical and manual collection of water hyacinth from the river surface using specialized harvesters. Monitored via GPS for coverage efficiency.'
+  },
+  { 
+    id: 'dewater', 
+    icon: Droplets, 
+    title: 'DEWATER', 
+    desc: 'Processing',
+    color: 'bg-blue-100 text-blue-700 border-blue-200',
+    details: 'Reducing the 90%+ moisture content of fresh hyacinth through mechanical pressing and sun-drying to prepare for digestion.'
+  },
+  { 
+    id: 'characterize', 
+    icon: TestTube, 
+    title: 'CHARACTERIZE', 
+    desc: 'Analysis',
+    color: 'bg-purple-100 text-purple-700 border-purple-200',
+    details: 'Laboratory testing of C/N ratio, Volatile Solids, and heavy metal accumulation to ensure safety and optimize biogas yield.'
+  },
+  { 
+    id: 'digest', 
+    icon: Flame, 
+    title: 'DIGEST', 
+    desc: 'Anaerobic',
+    color: 'bg-orange-100 text-orange-700 border-orange-200',
+    details: 'Biomethanation process breaking down organic matter in absence of oxygen to produce biogas and nutrient-rich digestate.'
+  },
+  { 
+    id: 'recover', 
+    icon: Recycle, 
+    title: 'RECOVER', 
+    desc: 'Nutrients',
+    color: 'bg-[#EAF5EE] text-[#2E7D5B] border-[#59A978]',
+    details: 'Vermicomposting of digestate using Eisenia fetida earthworms to stabilize nutrients and produce high-value organic fertilizer.'
+  },
+  { 
+    id: 'reuse', 
+    icon: Sprout, 
+    title: 'REUSE', 
+    desc: 'Application',
+    color: 'bg-[#2E7D5B] text-white border-[#17211B]',
+    details: 'Distribution of bio-CNG, organic fertilizer, and value-added products back into the regional economy, completing the cycle.'
+  }
 ];
 
 export const Circularity: React.FC = () => {
+  const [activeStep, setActiveStep] = useState(steps[4]);
+
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-bold text-[#17211B]">Fertilizer & Value-Added Products</h2>
-        <p className="text-[#68756D] mt-1">Nutrient recovery and circular bioeconomy product generation.</p>
+        <h2 className="text-2xl font-bold text-[#17211B]">Circular Bioeconomy Process</h2>
+        <p className="text-[#68756D] mt-1">Complete transformation pathway from invasive species to value-added resources.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-[#DFE8E2]">
-          <h3 className="text-lg font-bold text-[#17211B] flex items-center mb-6">
-            <Sprout className="mr-2 text-[#2E7D5B]" size={20} />
-            Organic Fertilizer Profile
-          </h3>
-          <div className="flex flex-col md:flex-row items-center">
-            <div className="h-64 w-full md:w-1/2">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={fertilizerData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={60}
-                    outerRadius={80}
-                    paddingAngle={5}
-                    dataKey="value"
-                  >
-                    {fertilizerData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip />
-                  <Legend verticalAlign="bottom" height={36} />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="w-full md:w-1/2 mt-6 md:mt-0 md:pl-8 space-y-4">
-              <div className="flex justify-between border-b pb-2 text-sm">
-                <span className="text-gray-600">Total Nitrogen (N)</span>
-                <span className="font-bold text-[#17211B]">13.2%</span>
-              </div>
-              <div className="flex justify-between border-b pb-2 text-sm">
-                <span className="text-gray-600">Phosphorus (P₂O₅)</span>
-                <span className="font-bold text-[#17211B]">7.8%</span>
-              </div>
-              <div className="flex justify-between border-b pb-2 text-sm">
-                <span className="text-gray-600">Potassium (K₂O)</span>
-                <span className="font-bold text-[#17211B]">2.1%</span>
-              </div>
-              <div className="flex justify-between border-b pb-2 text-sm">
-                <span className="text-gray-600">pH</span>
-                <span className="font-bold text-[#17211B]">7.8</span>
-              </div>
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-600">EC (dS/m)</span>
-                <span className="font-bold text-[#17211B]">2.1</span>
-              </div>
-            </div>
-          </div>
+      <div className="bg-white p-8 rounded-xl shadow-sm border border-[#DFE8E2]">
+        
+        {/* Visual Pipeline */}
+        <div className="flex flex-wrap md:flex-nowrap items-center justify-between gap-y-6 mb-12">
+          {steps.map((step, idx) => {
+            const Icon = step.icon;
+            const isActive = activeStep.id === step.id;
+            return (
+              <React.Fragment key={step.id}>
+                <div 
+                  className={`flex flex-col items-center cursor-pointer transition-transform hover:scale-105 ${isActive ? 'scale-110' : 'opacity-70 hover:opacity-100'}`}
+                  onClick={() => setActiveStep(step)}
+                >
+                  <div className={`w-16 h-16 rounded-full flex items-center justify-center border-2 shadow-sm mb-3 ${step.color} ${isActive ? 'ring-4 ring-gray-100' : ''}`}>
+                    <Icon size={28} />
+                  </div>
+                  <span className={`text-sm font-bold tracking-wider ${isActive ? 'text-[#17211B]' : 'text-gray-500'}`}>{step.title}</span>
+                  <span className="text-xs font-medium text-gray-400 mt-1">{step.desc}</span>
+                </div>
+                {idx < steps.length - 1 && (
+                  <div className="hidden md:flex text-gray-300 mx-2">
+                    <ArrowRight size={24} />
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
         </div>
 
-        <div className="bg-white p-6 rounded-xl shadow-sm border border-[#DFE8E2]">
-          <h3 className="text-lg font-bold text-[#17211B] flex items-center mb-6">
-            <TestTube className="mr-2 text-purple-600" size={20} />
-            Vermicomposting Performance
-          </h3>
-          <div className="space-y-4">
-            <div className="flex justify-between items-center bg-gray-50 p-3 rounded-lg border border-gray-100">
-              <span className="text-sm font-medium text-gray-600">Earthworm Species</span>
-              <span className="font-bold italic text-gray-900">Eisenia fetida</span>
-            </div>
-            <div className="flex justify-between items-center bg-gray-50 p-3 rounded-lg border border-gray-100">
-              <span className="text-sm font-medium text-gray-600">Earthworm Biomass Growth</span>
-              <span className="font-bold text-gray-900">3.6×</span>
-            </div>
-            <div className="flex justify-between items-center bg-gray-50 p-3 rounded-lg border border-gray-100">
-              <span className="text-sm font-medium text-gray-600">Reproduction Rate</span>
-              <span className="font-bold text-gray-900">2.5 cocoons/worm/week</span>
-            </div>
-            <div className="flex justify-between items-center bg-gray-50 p-3 rounded-lg border border-gray-100">
-              <span className="text-sm font-medium text-gray-600">Conversion Efficiency</span>
-              <span className="font-bold text-gray-900">64.8%</span>
-            </div>
-            <div className="flex justify-between items-center bg-gray-50 p-3 rounded-lg border border-gray-100">
-              <span className="text-sm font-medium text-gray-600">Maturity (GI)</span>
-              <span className="font-bold text-green-600">92%</span>
-            </div>
-          </div>
+        {/* Detail Panel */}
+        <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 flex items-start space-x-6">
+           <div className={`w-20 h-20 rounded-full flex-shrink-0 flex items-center justify-center border-2 shadow-sm ${activeStep.color}`}>
+              <activeStep.icon size={36} />
+           </div>
+           <div>
+              <h3 className="text-xl font-bold text-[#17211B] mb-2">{activeStep.title} — {activeStep.desc}</h3>
+              <p className="text-gray-600 leading-relaxed text-sm">{activeStep.details}</p>
+              
+              <div className="mt-4 inline-flex items-center space-x-2 bg-white px-3 py-1.5 rounded border border-gray-200 text-xs font-bold text-gray-500 uppercase tracking-wider">
+                <span className="w-2 h-2 rounded-full bg-orange-400 animate-pulse"></span>
+                <span>Demo View</span>
+              </div>
+           </div>
         </div>
       </div>
 
       <div className="bg-white p-6 rounded-xl shadow-sm border border-[#DFE8E2]">
         <h3 className="text-lg font-bold text-[#17211B] flex items-center mb-6">
           <Package className="mr-2 text-[#E4A044]" size={20} />
-          Value-Added Products Overview
+          Value-Added Products
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
           {['Vermiwash', 'Humic Acid', 'Fulvic Acid', 'Carbon Nanodots', 'Soil Conditioner'].map((product, idx) => (
@@ -112,7 +129,7 @@ export const Circularity: React.FC = () => {
                  <Package size={20} className="text-gray-500" />
               </div>
               <span className="font-bold text-sm text-gray-800">{product}</span>
-              <span className="text-xs text-green-600 mt-1">High Potential</span>
+              <span className="text-xs text-green-600 mt-1 font-medium">Ready</span>
             </div>
           ))}
         </div>

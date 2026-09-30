@@ -1,67 +1,66 @@
 export const kpiData = [
   {
-    title: 'Biomass Removed',
-    value: '125.4',
-    unit: 'tonnes',
+    title: 'Hyacinth Coverage',
+    value: '38.6',
+    unit: 'ha',
     trend: '+12%',
-    description: 'Cumulative',
+    description: 'Current Area',
+    iconName: 'MapPin'
+  },
+  {
+    title: 'Estimated Biomass',
+    value: '1,245',
+    unit: 't',
+    trend: 'High',
+    description: 'Total Potential',
     iconName: 'Leaf'
   },
   {
     title: 'Biogas Potential',
-    value: '312',
-    unit: 'mL CH₄/g VS',
-    trend: 'High',
-    description: 'BMP',
+    value: '3.2M',
+    unit: 'm³',
+    trend: '+2.1%',
+    description: 'Estimated Yield',
     iconName: 'Flame'
   },
   {
-    title: 'Methane Yield',
-    value: '61.2',
-    unit: '%',
-    trend: '+2.1%',
-    description: 'Average CH₄',
-    iconName: 'Cloud'
-  },
-  {
-    title: 'Vermicompost',
-    value: '18.7',
-    unit: 'tonnes',
-    trend: '+8%',
-    description: 'Production',
-    iconName: 'Recycle'
-  },
-  {
-    title: 'Nutrient Recovery',
-    value: '215.6',
-    unit: 'kg',
-    trend: '+15%',
-    description: 'N+P+K',
-    iconName: 'Sprout'
-  },
-  {
-    title: 'GHG Reduction',
-    value: '186.3',
-    unit: 'tonnes',
-    trend: '-22%',
-    description: 'CO₂ eq.',
-    iconName: 'Wind'
-  },
-  {
-    title: 'Economic Value',
-    value: '12.85',
-    unit: 'Lakh ₹',
-    trend: '+18%',
-    description: 'Total',
-    iconName: 'IndianRupee'
-  },
-  {
-    title: 'Circularity Index',
+    title: 'Resource Recovery',
     value: '78.6',
     unit: '%',
     trend: '+4.2%',
-    description: 'Resource Recovery',
-    iconName: 'RefreshCw'
+    description: 'Circularity Index',
+    iconName: 'Recycle'
+  }
+];
+
+export const insightData = [
+  {
+    title: 'High-density cluster',
+    value: '11.83 ha',
+    description: 'Concentrated vegetation detected in Monitoring Zone 07.',
+    iconName: 'Target',
+    color: 'red'
+  },
+  {
+    title: 'Biomass opportunity',
+    value: '126.3 tonnes',
+    description: 'Estimated recoverable biomass in selected zone.',
+    iconName: 'Leaf',
+    color: 'green'
+  },
+  {
+    title: 'Seasonal trend',
+    value: '+28%',
+    description: 'Demonstration increase compared with previous observation.',
+    iconName: 'TrendingUp',
+    color: 'orange'
+  },
+  {
+    title: 'Mapping confidence',
+    value: '93.4%',
+    description: 'Demonstration classification confidence.',
+    iconName: 'ShieldCheck',
+    color: 'blue'
   }
 ];
 
