@@ -480,6 +480,16 @@ const DEMO_WATER_REFERENCE = {
       parameters: { pH: 7.5, DO_mg_l: 5.7, BOD_mg_l: 4.1, COD_mg_l: 21.0, TSS_mg_l: 36.2 },
     },
   ],
+  heavy_metals: [
+    { element: 'Cr', concentration_mg_kg_ts: 1.25, guideline_limit_mg_kg: 50, uptake_factor: 0.73, status: 'Low (Ref)' },
+    { element: 'Pb', concentration_mg_kg_ts: 2.18, guideline_limit_mg_kg: 100, uptake_factor: 0.65, status: 'Low (Ref)' },
+    { element: 'Cd', concentration_mg_kg_ts: 0.35, guideline_limit_mg_kg: 5, uptake_factor: 0.62, status: 'Low (Ref)' },
+    { element: 'Ni', concentration_mg_kg_ts: 1.82, guideline_limit_mg_kg: 50, uptake_factor: 0.7, status: 'Low (Ref)' },
+    { element: 'Hg', concentration_mg_kg_ts: 0.08, guideline_limit_mg_kg: 0.15, uptake_factor: 0.55, status: 'Low (Ref)' },
+    { element: 'As', concentration_mg_kg_ts: 0.42, guideline_limit_mg_kg: 10, uptake_factor: 0.6, status: 'Low (Ref)' },
+    { element: 'Zn', concentration_mg_kg_ts: 12.6, guideline_limit_mg_kg: 1000, uptake_factor: 0.58, status: 'Acceptable (Ref)' },
+    { element: 'Cu', concentration_mg_kg_ts: 5.14, guideline_limit_mg_kg: 300, uptake_factor: 0.61, status: 'Acceptable (Ref)' },
+  ],
   heavy_metals_reference_mg_kg_ts: [
     { metal: 'Cr', mean_mg_kg: 1.25, limit_fco_mg_kg: 50, uptake_factor: 0.73, status: 'Low (Ref)' },
     { metal: 'Pb', mean_mg_kg: 2.18, limit_fco_mg_kg: 100, uptake_factor: 0.65, status: 'Low (Ref)' },
@@ -937,6 +947,11 @@ export const demoApi = {
         latest_downstream_eval: {
           ...ev,
           recoverable_biomass_t: ev.harvesting_json.recoverable_fresh_biomass_t,
+          harvesting: {
+            removal_efficiency_percent: 75,
+            labor_workers_per_day: 16,
+            diesel_liters_total: 207.2,
+          },
           biogas_yield_m3: ev.bioenergy_json.raw_biogas_yield_m3,
           methane_content_pct: ev.bioenergy_json.methane_content_percent,
           bio_cng_kg: ev.bioenergy_json.upgraded_bio_cng_kg,
@@ -950,8 +965,9 @@ export const demoApi = {
           economics: ev.economics_json,
           value_added_products: ev.circularity_json.value_added_products,
         },
+        latest_change: DEMO_CHANGES[0],
         harvesting_summary: { plans_count: 1, actual_harvested_t: null },
-        ground_truth_status: { total_records: 1, confirmed_count: 1, rejected_count: 0 },
+        ground_truth_status: { total: 1, confirmed: 1, rejected: 0, total_records: 1, confirmed_count: 1, rejected_count: 0 },
         area_change: { area_diff_ha: 0.645, percent_change: 88.36 },
         water_quality_reference: DEMO_WATER_REFERENCE,
       };

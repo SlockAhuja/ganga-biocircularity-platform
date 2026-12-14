@@ -34,21 +34,23 @@ import {
   Line,
 } from 'recharts';
 import { api } from '../../services/api';
+import { IS_DEMO_MODE } from '../../services/demoMode';
 import type { CandidatePatch, SatelliteScene } from '../../services/api';
 import { useWorkspace } from '../../context/WorkspaceContext';
 import ScientificGISMap from '../../components/map/ScientificGISMap';
 
 const ProvBadge: React.FC<{ tag: string }> = ({ tag }) => {
+  const displayTag = IS_DEMO_MODE && tag !== 'REFERENCE' ? 'DEMO' : tag;
   const styles: Record<string, string> = {
     OBSERVED: 'bg-green-100 text-green-800 border-green-200',
     ESTIMATED: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     MODELED: 'bg-blue-100 text-blue-800 border-blue-200',
     REFERENCE: 'bg-amber-100 text-amber-800 border-amber-200',
-    DEMO: 'bg-gray-100 text-gray-600 border-gray-200',
+    DEMO: 'bg-sky-100 text-sky-800 border-sky-200',
   };
   return (
-    <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${styles[tag] || styles.DEMO}`}>
-      {tag}
+    <span className={`text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded border ${styles[displayTag] || styles.DEMO}`}>
+      {displayTag}
     </span>
   );
 };
