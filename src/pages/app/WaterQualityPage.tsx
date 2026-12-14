@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Droplets, CloudRain, ShieldAlert, Database, Plus } from 'lucide-react';
 import { api } from '../../services/api';
+import { IS_DEMO_MODE } from '../../services/demoMode';
 import { useWorkspace } from '../../context/WorkspaceContext';
 
 export const WaterQualityPage: React.FC = () => {
@@ -70,7 +71,7 @@ export const WaterQualityPage: React.FC = () => {
             Live Open-Meteo Meteorological Context
           </h3>
           <span className="px-2 py-0.5 rounded-full bg-green-100 text-green-800 text-[10px] font-bold uppercase">
-            OBSERVED / {weather?.status || 'loading'}
+            {IS_DEMO_MODE ? 'DEMO / SIMULATED' : `OBSERVED / ${weather?.status || 'loading'}`}
           </span>
         </div>
         {weather?.status === 'operational' && weather.current ? (

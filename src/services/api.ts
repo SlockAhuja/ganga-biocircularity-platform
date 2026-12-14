@@ -1,3 +1,6 @@
+import { IS_DEMO_MODE } from './demoMode';
+import { demoApi } from './demoApi';
+
 function resolveApiBase(): string {
   const configured = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim();
   if (configured) return configured.replace(/\/$/, '');
@@ -15,7 +18,9 @@ export const API_ORIGIN = API_BASE.replace(/\/api\/?$/, '');
 
 export function resolveStorageUrl(path?: string | null): string | null {
   if (!path) return null;
-  if (path.startsWith('http://') || path.startsWith('https://')) return path;
+  if (path.startsWith('data:') || path.startsWith('blob:') || path.startsWith('http://') || path.startsWith('https://')) {
+    return path;
+  }
   if (path.startsWith('/api/')) return `${API_ORIGIN}${path}`;
   return `${API_BASE}/storage/overlays/${path}`;
 }
@@ -248,7 +253,7 @@ export interface ReportRecord {
   created_at: string;
 }
 
-export const api = {
+const realApi = {
   health: () => request<{ status: string; database_backend: string; algorithm_version: string }>('/health'),
 
   auth: {
@@ -394,4 +399,6 @@ export const api = {
       request<any>('/integrations/import/ground-truth-csv', { method: 'POST', body: formData }),
   },
 };
+
+export const api: typeof realApi = IS_DEMO_MODE ? (demoApi as typeof realApi) : realApi;
 

@@ -12,6 +12,7 @@ import {
   Database,
 } from 'lucide-react';
 import { api } from '../../services/api';
+import { IS_DEMO_MODE } from '../../services/demoMode';
 
 interface RegisterEntry {
   providerKey?: string;
@@ -315,6 +316,8 @@ const REGISTER_ENTRIES: RegisterEntry[] = [
 const STATUS_BADGE: Record<string, string> = {
   CONNECTED: 'bg-green-100 text-green-800 border-green-200',
   'NOT CONFIGURED': 'bg-amber-100 text-amber-800 border-amber-200',
+  'NOT CONNECTED': 'bg-red-50 text-red-700 border-red-200',
+  'DEMO MODE': 'bg-sky-100 text-sky-800 border-sky-200',
   ERROR: 'bg-red-100 text-red-800 border-red-200',
   OPTIONAL: 'bg-slate-100 text-slate-700 border-slate-200',
   'REFERENCE DATA ONLY': 'bg-purple-100 text-purple-800 border-purple-200',
@@ -368,7 +371,8 @@ export const IntegrationsRegisterPage: React.FC = () => {
             <BookOpen size={20} className="mr-2 text-[#2E7D5B]" /> API Integration Register & Credential Documentation
           </h1>
           <p className="text-xs text-[#68756D]">
-            Live mirror of <code>docs/API_INTEGRATION_REGISTER.md</code> and <code>docs/API_CREDENTIAL_SETUP_GUIDE.md</code> with real-time backend status.
+            Live mirror of <code>docs/API_INTEGRATION_REGISTER.md</code> and <code>docs/API_CREDENTIAL_SETUP_GUIDE.md</code>{' '}
+            {IS_DEMO_MODE ? 'in Demo Mode preview (backend disabled).' : 'with real-time backend status.'}
           </p>
         </div>
         <Link

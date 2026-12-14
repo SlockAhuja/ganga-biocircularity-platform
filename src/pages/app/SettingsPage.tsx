@@ -14,10 +14,13 @@ import {
 import { api } from '../../services/api';
 import { useWorkspace } from '../../context/WorkspaceContext';
 import { useAuth } from '../../context/AuthContext';
+import { IS_DEMO_MODE } from '../../services/demoMode';
 
 const STATUS_BADGE: Record<string, string> = {
   CONNECTED: 'bg-green-100 text-green-800 border-green-200',
   'NOT CONFIGURED': 'bg-amber-100 text-amber-800 border-amber-200',
+  'NOT CONNECTED': 'bg-red-50 text-red-700 border-red-200',
+  'DEMO MODE': 'bg-sky-100 text-sky-800 border-sky-200',
   TESTING: 'bg-blue-100 text-blue-800 border-blue-200',
   ERROR: 'bg-red-100 text-red-800 border-red-200',
   OPTIONAL: 'bg-slate-100 text-slate-700 border-slate-200',
@@ -63,7 +66,7 @@ export const SettingsPage: React.FC = () => {
     loadConfig();
   }, [loadConfig]);
 
-  const canManageIntegrations = user?.role === 'admin' || user?.role === 'researcher';
+  const showActionControls = IS_DEMO_MODE || user?.role === 'admin' || user?.role === 'researcher';
 
   const handleTest = async (providerKey: string) => {
     setTestingKey(providerKey);
@@ -148,6 +151,15 @@ export const SettingsPage: React.FC = () => {
         </div>
       </div>
 
+      {IS_DEMO_MODE && (
+        <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 flex items-start space-x-2">
+          <AlertCircle size={16} className="text-amber-700 shrink-0 mt-0.5" />
+          <div>
+            <strong>Demo Mode — Backend Services Disabled:</strong> Showing demonstration provider states for GitHub Pages preview. Live <em>Test Connection</em>, <em>Synchronize</em>, and CSV upload actions are disabled without a running FastAPI backend. The API Integration Register remains viewable via <strong>API Register Docs</strong>.
+          </div>
+        </div>
+      )}
+
       {/* Security Banner */}
       <div className="bg-[#EAF5EE] border border-[#59A978]/40 rounded-xl p-3.5 text-xs text-[#17211B] flex items-start space-x-2">
         <ShieldCheck size={16} className="text-[#2E7D5B] shrink-0 mt-0.5" />
@@ -209,21 +221,23 @@ export const SettingsPage: React.FC = () => {
                         )}
                       </div>
 
-                      {canManageIntegrations && (
+                      {showActionControls && (
                         <div className="flex items-center space-x-2 pt-2 border-t border-gray-200/70">
                           <button
-                            disabled={isTesting || isSyncing}
+                            disabled={IS_DEMO_MODE || isTesting || isSyncing}
+                            title={IS_DEMO_MODE ? 'Backend disabled in Demo Mode' : 'Test live provider connection'}
                             onClick={() => handleTest(item.provider_key)}
-                            className="px-3 py-1.5 rounded-lg bg-white border border-[#DFE8E2] hover:border-[#2E7D5B] font-bold inline-flex items-center"
+                            className="px-3 py-1.5 rounded-lg bg-white border border-[#DFE8E2] hover:border-[#2E7D5B] font-bold inline-flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
                           >
                             <PlugZap size={12} className="mr-1 text-[#2E7D5B]" />
                             {isTesting ? 'Testing...' : 'Test Connection'}
                           </button>
                           {item.can_sync && (
                             <button
-                              disabled={isTesting || isSyncing}
+                              disabled={IS_DEMO_MODE || isTesting || isSyncing}
+                              title={IS_DEMO_MODE ? 'Backend disabled in Demo Mode' : 'Synchronize external records'}
                               onClick={() => handleSync(item.provider_key)}
-                              className="px-3 py-1.5 rounded-lg bg-[#2E7D5B] hover:bg-[#236348] text-white font-bold inline-flex items-center"
+                              className="px-3 py-1.5 rounded-lg bg-[#2E7D5B] hover:bg-[#236348] text-white font-bold inline-flex items-center disabled:opacity-50 disabled:cursor-not-allowed"
                             >
                               <RefreshCw size={12} className={`mr-1 ${isSyncing ? 'animate-spin' : ''}`} />
                               {isSyncing ? 'Syncing...' : 'Synchronize'}
@@ -254,11 +268,11 @@ export const SettingsPage: React.FC = () => {
             </p>
             <input type="file" accept=".csv" onChange={(e) => setWqFile(e.target.files?.[0] || null)} className="block w-full text-[11px]" />
             <button
-              disabled={!wqFile || importing}
+              disabled={IS_DEMO_MODE || !wqFile || importing}
               onClick={() => handleCsvImport('wq')}
               className="px-3 py-1.5 rounded-lg bg-[#17211B] text-white font-bold disabled:opacity-50"
             >
-              Import Water Quality CSV
+              {IS_DEMO_MODE ? 'Disabled in Demo Mode' : 'Import Water Quality CSV'}
             </button>
           </div>
           <div className="p-4 rounded-xl bg-[#F6FAF7] border border-[#DFE8E2] space-y-2">
@@ -268,11 +282,11 @@ export const SettingsPage: React.FC = () => {
             </p>
             <input type="file" accept=".csv" onChange={(e) => setGtFile(e.target.files?.[0] || null)} className="block w-full text-[11px]" />
             <button
-              disabled={!gtFile || importing}
+              disabled={IS_DEMO_MODE || !gtFile || importing}
               onClick={() => handleCsvImport('gt')}
               className="px-3 py-1.5 rounded-lg bg-[#17211B] text-white font-bold disabled:opacity-50"
             >
-              Import Ground Truth CSV
+              {IS_DEMO_MODE ? 'Disabled in Demo Mode' : 'Import Ground Truth CSV'}
             </button>
           </div>
         </div>

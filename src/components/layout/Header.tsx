@@ -13,6 +13,7 @@ import {
 import { useAuth } from '../../context/AuthContext';
 import { useWorkspace } from '../../context/WorkspaceContext';
 import { useNavigate } from 'react-router-dom';
+import { IS_DEMO_MODE } from '../../services/demoMode';
 
 export const Header: React.FC<{ toggleSidebar: () => void }> = ({ toggleSidebar }) => {
   const { user, logout } = useAuth();
@@ -119,6 +120,14 @@ export const Header: React.FC<{ toggleSidebar: () => void }> = ({ toggleSidebar 
 
           {/* Satellite & DB Status Pills */}
           <div className="hidden md:flex items-center space-x-1.5">
+            {IS_DEMO_MODE && (
+              <span
+                className="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-extrabold uppercase bg-amber-100 text-amber-800 border border-amber-300"
+                title="Static frontend-only demonstration mode using simulated data"
+              >
+                DEMO MODE
+              </span>
+            )}
             <span
               className={`inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold border ${
                 stacStatus === 'operational'
@@ -133,7 +142,8 @@ export const Header: React.FC<{ toggleSidebar: () => void }> = ({ toggleSidebar 
               className="inline-flex items-center px-2 py-1 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200"
               title="Database Connection Status"
             >
-              <Database size={11} className="mr-1" /> {dbBackend === 'postgresql_postgis' ? 'PostGIS' : 'SQLite'}
+              <Database size={11} className="mr-1" />{' '}
+              {IS_DEMO_MODE ? 'Demo Fixtures' : dbBackend === 'postgresql_postgis' ? 'PostGIS' : 'SQLite'}
             </span>
           </div>
 

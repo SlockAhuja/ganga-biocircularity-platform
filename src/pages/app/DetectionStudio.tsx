@@ -10,6 +10,8 @@ import {
   Loader2,
 } from 'lucide-react';
 import { api, getStoredToken, resolveStorageUrl } from '../../services/api';
+import { IS_DEMO_MODE } from '../../services/demoMode';
+import { getDemoPatchesCsv } from '../../services/demoApi';
 import type {
   AnalysisJob,
   CandidatePatch,
@@ -123,11 +125,16 @@ export const DetectionStudio: React.FC = () => {
   };
 
   const handleExportCSV = async (run: DetectionRun) => {
-    const token = getStoredToken();
-    const resp = await fetch(api.detections.csvUrl(run.id), {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    });
-    const text = await resp.text();
+    let text = '';
+    if (IS_DEMO_MODE) {
+      text = getDemoPatchesCsv(run.id);
+    } else {
+      const token = getStoredToken();
+      const resp = await fetch(api.detections.csvUrl(run.id), {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      text = await resp.text();
+    }
     const blob = new Blob([text], { type: 'text/csv' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');

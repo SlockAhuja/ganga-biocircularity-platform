@@ -107,14 +107,18 @@ npm run lint
 
 ---
 
-## Production Deployment (`https://bioriver.io`)
+## Build Modes
+
+BioRiver keeps local full-stack development, official `bioriver.io` production, and static GitHub Pages demonstration strictly separated:
+
+1. **Local Development (Real FastAPI + SQLite):** `npm run dev` (`VITE_DEMO_MODE` disabled)
+2. **Official Production (`https://bioriver.io`):**
+   ```bash
+   VITE_BASE_PATH=/ VITE_API_BASE_URL=https://api.bioriver.io/api npm run build
+   ```
+3. **GitHub Pages Static Demo (`VITE_DEMO_MODE=true`):**
+   ```bash
+   VITE_DEMO_MODE=true VITE_BASE_PATH=/ganga-biocircularity-platform/ npm run build
+   ```
 
 See [`docs/DEPLOYMENT_AND_DNS_GUIDE.md`](docs/DEPLOYMENT_AND_DNS_GUIDE.md) for DNS (`bioriver.io`, `www.bioriver.io`, `api.bioriver.io`), SSL termination, Nginx SPA routing, and Docker Compose (`PostGIS` + `FastAPI` + `Nginx`) instructions.
-
-```bash
-# Build production frontend bundle for root domain https://bioriver.io
-VITE_BASE_PATH=/ VITE_API_BASE_URL=https://api.bioriver.io/api npm run build
-
-# Or launch full PostgreSQL + PostGIS + FastAPI + Nginx stack
-docker compose up -d --build
-```

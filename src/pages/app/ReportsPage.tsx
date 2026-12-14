@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { FileText, Download, AlertCircle } from 'lucide-react';
 import { api, getStoredToken } from '../../services/api';
+import { IS_DEMO_MODE } from '../../services/demoMode';
+import { getDemoReportText } from '../../services/demoApi';
 import type { ReportRecord } from '../../services/api';
 import { useWorkspace } from '../../context/WorkspaceContext';
 
@@ -55,11 +57,16 @@ export const ReportsPage: React.FC = () => {
   };
 
   const handleDownload = async (reportId: number, format: 'html' | 'md') => {
-    const token = getStoredToken();
-    const resp = await fetch(api.reports.downloadUrl(reportId, format), {
-      headers: token ? { Authorization: `Bearer ${token}` } : {},
-    });
-    const text = await resp.text();
+    let text = '';
+    if (IS_DEMO_MODE) {
+      text = getDemoReportText(reportId, format);
+    } else {
+      const token = getStoredToken();
+      const resp = await fetch(api.reports.downloadUrl(reportId, format), {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      text = await resp.text();
+    }
     const blob = new Blob([text], { type: format === 'html' ? 'text/html' : 'text/markdown' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
