@@ -1,0 +1,33 @@
+from app.models.entities import (
+    User,
+    RegionAOI,
+    SatelliteScene,
+    AnalysisJob,
+    DetectionRun,
+    CandidatePatch,
+    ChangeAnalysis,
+    GroundTruthRecord,
+    DownstreamEvaluation,
+    ReportRecord,
+    MonitoringStation,
+    HarvestingPlan,
+    WaterQualitySample,
+    IntegrationSyncLog,
+)
+
+__all__ = [
+    "User",
+    "RegionAOI",
+    "SatelliteScene",
+    "AnalysisJob",
+    "DetectionRun",
+    "CandidatePatch",
+    "ChangeAnalysis",
+    "GroundTruthRecord",
+    "DownstreamEvaluation",
+    "ReportRecord",
+    "MonitoringStation",
+    "HarvestingPlan",
+    "WaterQualitySample",
+    "IntegrationSyncLog",
+]

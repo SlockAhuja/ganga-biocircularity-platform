@@ -1,0 +1,64 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: bioriver-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: bioriver
+      POSTGRES_USER: ${POSTGRES_USER:-bioriver}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-bioriver} -d bioriver"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: bioriver-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      APP_DOMAIN: ${APP_DOMAIN:-https://bioriver.io}
+      API_PUBLIC_URL: ${API_PUBLIC_URL:-https://api.bioriver.io}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-bioriver}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@db:5432/bioriver
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
+      CORS_ORIGINS: ${CORS_ORIGINS:-https://bioriver.io,https://www.bioriver.io,http://localhost:5173,http://localhost:3000}
+      STAC_API_URL: https://earth-search.aws.element84.com/v1
+      STAC_COLLECTION: sentinel-2-l2a
+      GEE_ENABLED: ${GEE_ENABLED:-false}
+      GEE_PROJECT_ID: ${GEE_PROJECT_ID:-}
+      GEE_SERVICE_ACCOUNT_EMAIL: ${GEE_SERVICE_ACCOUNT_EMAIL:-}
+      GEE_SERVICE_ACCOUNT_KEY_PATH: ${GEE_SERVICE_ACCOUNT_KEY_PATH:-}
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_storage:/app/storage
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-https://api.bioriver.io/api}
+        VITE_BASE_PATH: ${VITE_BASE_PATH:-/}
+        VITE_MAPTILER_API_KEY: ${VITE_MAPTILER_API_KEY:-}
+    container_name: bioriver-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:80"
+
+volumes:
+  postgis_data:
+  backend_storage:

@@ -22,3 +22,23 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*service-account*.json
+gee-*.json
+*.pem
+*.key
+backend/secrets/
+
+# Python / Backend
+backend/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/storage/
+backend/storage_test/
+*.db
+*.sqlite3
