@@ -49,9 +49,14 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
 
   if (!resp.ok) {
     let detail = `HTTP ${resp.status}`;
+    const ctype = resp.headers.get('content-type') || '';
     try {
-      const errBody = await resp.json();
-      detail = errBody.detail || errBody.message || detail;
+      if (ctype.includes('application/json')) {
+        const errBody = await resp.json();
+        detail = errBody.detail || errBody.message || detail;
+      } else if ((resp.status === 404 || resp.status === 405) && typeof window !== 'undefined' && window.location.hostname.endsWith('github.io')) {
+        detail = 'Static GitHub Pages preview has no live backend API attached. Run the local FastAPI backend or deploy api.bioriver.io to sign in.';
+      }
     } catch {
       // ignore parse errors
     }
